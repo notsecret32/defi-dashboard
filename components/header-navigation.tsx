@@ -3,25 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-
-const navigation = [
-  {
-    label: "Home",
-    href: "/",
-  },
-  {
-    label: "Swap",
-    href: "/swap",
-  },
-  {
-    label: "Staking",
-    href: "/staking",
-  },
-  {
-    label: "Account",
-    href: "/account",
-  },
-]
+import { navigation } from "@/config/navigation"
 
 export function HeaderNavigation() {
   const pathname = usePathname()
