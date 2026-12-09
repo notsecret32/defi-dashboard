@@ -1,0 +1,119 @@
+"use client"
+
+import Image from "next/image"
+
+import { Input } from "@/components/ui/input"
+import {
+  Field,
+  FieldContent,
+  FieldLabel,
+} from "@/components/ui/field"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+export type TokenOption = {
+  symbol: string
+  name: string
+  iconSrc?: string
+  iconBg: string
+  balance: string
+}
+
+type TokenInputProps = {
+  label: string
+  token: TokenOption
+  tokens: TokenOption[]
+  amount: string
+  usdValue: string
+  onAmountChange: (value: string) => void
+  onTokenChange: (symbol: string) => void
+}
+
+function TokenIcon({ token, size = 32 }: { token: TokenOption; size?: number }) {
+  if (token.iconSrc) {
+    return (
+      <Image
+        src={token.iconSrc}
+        alt=""
+        width={size}
+        height={size}
+        className="size-8 rounded-full"
+      />
+    )
+  }
+
+  return (
+    <span
+      aria-hidden
+      className="flex size-8 items-center justify-center rounded-full text-xs font-bold text-white"
+      style={{ backgroundColor: token.iconBg }}
+    >
+      {token.symbol.slice(0, 1)}
+    </span>
+  )
+}
+
+export function TokenInput({
+  label,
+  token,
+  tokens,
+  amount,
+  usdValue,
+  onAmountChange,
+  onTokenChange,
+}: TokenInputProps) {
+  return (
+    <Field className="gap-3 rounded-2xl bg-foreground px-4 py-4 text-background">
+      <FieldLabel className="text-sm font-semibold text-background/50">
+        {label}
+      </FieldLabel>
+
+      <FieldContent className="gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <Select value={token.symbol} onValueChange={onTokenChange}>
+            <SelectTrigger
+              variant="ghost"
+              size="token"
+              aria-label={`Select ${label.toLowerCase()} token`}
+              className="font-semibold tracking-wide"
+            >
+              <SelectValue placeholder="Token" />
+            </SelectTrigger>
+            <SelectContent>
+              {tokens.map((option) => (
+                <SelectItem key={option.symbol} value={option.symbol}>
+                  <TokenIcon token={option} />
+                  <span>{option.symbol}</span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Input
+            variant="amount"
+            size="none"
+            type="text"
+            inputMode="decimal"
+            value={amount}
+            onChange={(event) => onAmountChange(event.target.value)}
+            placeholder="0.00"
+            aria-label={`${label} amount`}
+            className="text-background"
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-3 text-sm text-background/50">
+          <span>
+            Balance: {token.balance} {token.symbol}
+          </span>
+          <span>≈ {usdValue}</span>
+        </div>
+      </FieldContent>
+    </Field>
+  )
+}
