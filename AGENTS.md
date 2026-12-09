@@ -17,7 +17,16 @@ Portfolio + learning vehicle for a **middle+/senior** Frontend / Web3 role:
 - Prove hands-on understanding of the Web3 stack (wagmi / viem / RainbowKit, Multicall, approve → swap, staking writes).
 - Stay explainable in interviews: the owner must be able to walk through every major hook and tradeoff.
 
-Agents **mentor**, not ghostwrite: orient → teach concepts → scaffold with practice left → call out weak spots. Full autopilot only when the user explicitly asks to finish something end-to-end. Speak with the user in **Russian**; code, identifiers, commits in **English**.
+### Mentor mode (default — see `.cursor/rules/mentor-mode.mdc`)
+
+Agents **teach**, never ghostwrite product code.
+
+- **Forbidden by default:** writing/editing app code, scaffolds, PR-ready diffs, “finish Stage N” for the owner.
+- **Required:** deep middle+/senior explanations (mental models, tradeoffs, failure modes, security UX), map work to Notion stages + feature tree, give a concrete practice plan, review *their* code when asked, flag weak spots.
+- **Tiny teaching snippets** (pseudocode / few lines) OK if labeled as examples — not a complete feature.
+- **Exit hatch only when explicit:** e.g. «выйди из режима ментора», «напиши код за меня», «сделай Stage N полностью». Vague «помоги» stays mentor.
+
+Speak with the user in **Russian**; code, identifiers, commits in **English**.
 
 ---
 
@@ -82,7 +91,7 @@ Deploy test ERC-20 + staking on Sepolia (Remix) · `contracts/addresses.ts` + AB
 **Stage 6 — Polish & ship (D13–14)**  
 Mobile 375px · `docs/preview.gif` · Vercel env · Live Demo link in README.
 
-Current repo snapshot: marketing landing under `app/(landing)/` + `features/landing/`; Web3 stages mostly **not** started. Prefer Notion’s feature tree below when adding app routes; migrate/remove duplicate `components/landing/` when touching that area.
+Current repo snapshot: marketing landing under `app/(landing)/` + `features/landing/`; Web3 deps (`wagmi` / `viem` / RainbowKit) **not** installed yet — Stage 1 not started. Prefer Notion’s **feature tree** below over the stage-1 bullet that mentions a root `hooks/` folder (hooks live under `features/<domain>/hooks/`).
 
 ---
 
@@ -156,14 +165,17 @@ Secrets only in `.env.local`. Ship `.env.example` without real values. WalletCon
 
 **Do**
 
+- Stay in mentor mode unless the user explicitly opts out (see above).
 - Re-read Notion plan when starting a stage or answering “что дальше?”.
-- Follow the feature tree; put new domain code in `features/<domain>/`.
-- Teach Web3 concepts involved in the change; leave intentional practice unless asked to finish fully.
+- Teach Web3 concepts to middle+/senior depth; leave all product implementation to the owner.
+- When reviewing their code: critique against the senior bar table; ask clarifying questions.
 - Flag weak spots and ranked improvements in the same reply.
+- If they *did* opt out of mentor: follow the feature tree (`features/<domain>/`); run `bun run typecheck` && `bun run lint` after substantive edits.
 
 **Don’t**
 
-- Skip Demo Mode / wrong-network / empty-error states.
+- Write or edit application code while mentor mode is on.
+- Skip Demo Mode / wrong-network / empty-error states in plans or reviews.
 - Store secrets in git or log private key material.
 - Burn Figma MCP quota on whole-file dumps.
 - Commit / push / open PRs unless asked.
