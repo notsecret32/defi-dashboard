@@ -3,12 +3,39 @@
 import { Loader2, Wallet } from "lucide-react"
 import { useAppKit } from "@reown/appkit/react"
 import { useConnection } from "wagmi"
+import { cva, type VariantProps } from "class-variance-authority"
 
 import { Button } from "@/components/ui/button"
 import { formatAddress } from "@/lib/format"
-import { cn } from "@/lib/utils"
+import { useRouter } from "next/navigation"
 
-export function ConnectButton() {
+const connectButtonVariants = cva(
+  "h-12 min-w-42 rounded-2xl px-6 text-sm font-medium tracking-wider",
+  {
+    variants: {
+      variant: {
+        default: "inline-flex",
+        outline:
+          "relative z-10 hidden border-white bg-white/5 text-foreground hover:bg-white/10 sm:inline-flex dark:border-white dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10",
+      },
+      ready: {
+        true: "normal-case",
+        false: "uppercase",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      ready: false,
+    },
+  }
+)
+
+type ConnectButtonProps = VariantProps<typeof connectButtonVariants>
+
+export function ConnectButton({
+  variant = "default",
+}: Pick<ConnectButtonProps, "variant">) {
+  const router = useRouter()
   const { open } = useAppKit()
   const { address, isConnected, status } = useConnection()
 
@@ -24,19 +51,23 @@ export function ConnectButton() {
       ? "Connecting…"
       : "Connect"
 
+  const handleClick = () => {
+    if (isPending) return
+
+    if (!isReady) {
+      open({ view: "Connect" })
+    } else {
+      router.push("/account")
+    }
+  }
+
   return (
     <Button
       type="button"
-      variant="outline"
+      variant={variant === "outline" ? "outline" : "default"}
       size="lg"
-      className={cn(
-        "relative z-10 hidden h-12 min-w-42 rounded-2xl border-white bg-white/5 px-6 text-sm font-medium tracking-wider text-foreground hover:bg-white/10 sm:inline-flex dark:border-white dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10",
-        isReady ? "normal-case" : "uppercase"
-      )}
-      onClick={() => {
-        if (isPending) return
-        open({ view: isReady ? "Account" : "Connect" })
-      }}
+      className={connectButtonVariants({ variant, ready: isReady })}
+      onClick={handleClick}
       disabled={isPending}
       aria-busy={isSettling}
       aria-label={label}
@@ -50,3 +81,5 @@ export function ConnectButton() {
     </Button>
   )
 }
+
+export { connectButtonVariants }

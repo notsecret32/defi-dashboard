@@ -18,8 +18,7 @@ export function Header() {
             width={1634}
             height={370}
             priority
-            sizes="20rem"
-            className="block h-20 w-auto"
+            className="block h-10 w-auto"
           />
         </Link>
 
@@ -27,7 +26,7 @@ export function Header() {
           <HeaderNavigation />
         </div>
 
-        <ConnectButton />
+        <ConnectButton variant="outline" />
       </div>
     </header>
   )

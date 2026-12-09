@@ -4,7 +4,7 @@ import { FaqSection } from "@/features/landing/components/faq-section"
 import { FeatureCardsSection } from "@/features/landing/components/feature-cards-section"
 import { HeroSection } from "@/features/landing/components/hero-section"
 
-export default function Page() {
+export default function LandingPage() {
   return (
     <>
       <HeroSection />

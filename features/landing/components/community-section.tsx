@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import { ConnectButton } from "@/features/wallet/components/connect-button"
 
 export function CommunitySection() {
   return (
@@ -19,12 +20,7 @@ export function CommunitySection() {
             </p>
           </div>
 
-          <Button
-            size="lg"
-            className="h-14 rounded-2xl bg-primary px-8 text-lg font-medium tracking-wider text-primary-foreground uppercase hover:brightness-110"
-          >
-            Connect wallet
-          </Button>
+          <ConnectButton />
         </div>
 
         <div className="relative mx-auto aspect-4/3 w-full max-w-xl lg:mx-0 lg:max-w-none">

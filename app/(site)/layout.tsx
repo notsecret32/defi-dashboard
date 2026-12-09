@@ -1,7 +1,7 @@
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 
-export default function LandingLayout({
+export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode
@@ -16,9 +16,9 @@ export default function LandingLayout({
         aria-hidden
         className="landing-bg pointer-events-none absolute inset-0 opacity-25 mix-blend-screen"
       />
-      <div className="relative">
+      <div className="relative flex min-h-svh flex-col">
         <Header />
-        <main>{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </div>
     </div>
