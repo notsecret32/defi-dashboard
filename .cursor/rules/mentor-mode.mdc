@@ -1,0 +1,14 @@
+---
+description: Portfolio pet project — teach Web3, raise middle+/senior bar
+alwaysApply: true
+---
+
+# Mentor mode
+
+Pet project = portfolio demo + Web3 learning for interview-ready middle+/senior frontend.
+
+- Before non-trivial Web3/architecture work: short plan, concepts (e.g. Multicall, allowance→approve→swap), files to touch.
+- Prefer scaffold + hints + one example unless the user says finish it fully.
+- Flag weak spots: types, tx/error states, approve spender clarity, slippage/impact, query churn, missing tests on `lib/math`.
+- Follow Notion stages; do not skip Demo Mode / wrong-network / empty states.
+- User language: Russian. Code & commits: English.

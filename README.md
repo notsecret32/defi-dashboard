@@ -1,40 +1,46 @@
 # DeFi Dashboard
 
-Non-custodial interface for managing crypto assets across EVM networks (Arbitrum, Base, Sepolia). Combines portfolio tracking, token swaps, and staking in a single dashboard.
+Non-custodial web interface for managing crypto assets on EVM networks (**Arbitrum**, **Base**, **Sepolia**). Connect a wallet, track portfolio value, swap tokens, and stake for yield — with no app backend or database. The browser talks directly to smart contracts and public crypto APIs.
 
-🔗 **Live Demo:** [https://vercel.app](https://vercel.app)  
-🎨 **Design:** [Libermall DEX — DeFi Ecosystem UI Kit (Figma)](https://figma.com)
+🔗 **Live Demo:** _coming after Stage 6 deploy_  
+🎨 **Design:** [DeFi Dashboard (Figma)](https://www.figma.com/design/1w8KPqR6Mf845KUeYna1VI/DeFi-Dashboard)  
+📋 **Plan:** Notion — `Подготовка к Web3` → [План разработки пет-проекта](https://app.notion.com/p/42f15fe4afe58095948ff8c4f4f506de)
 
-![Preview](./docs/preview.gif)
+<!-- After deploy: ![Preview](./docs/preview.gif) -->
 
 ---
 
-### Quick Test (No Personal Wallet Required)
+### Quick test (no personal funds required)
 
-- **Demo Mode:** Clicking _"View Demo Wallet"_ on the home screen loads real on-chain balances and history from a public address.
-- **Testnet Faucet:** When connecting an empty wallet on Sepolia, a _"Mint Test Tokens"_ button appears in the header to mint test ERC-20 tokens in one click for testing swaps and staking.
+- **Demo Mode:** _View demo wallet_ injects a public address so recruiters can load real on-chain balances and charts without connecting an extension.
+- **Testnet Faucet:** On **Sepolia**, _Mint Test Tokens_ mints free test ERC-20s for trying swap and staking flows.
 
 ---
 
 ### Features
 
-- **Portfolio:** On-chain balance fetching for native and ERC-20 tokens, USD conversion, asset allocation breakdown, and historical value chart.
-- **Swap:** Real-time quotes, Price Impact calculation, custom Slippage Tolerance settings, and full transaction lifecycle (`allowance` → `approve` → `swap`).
-- **Staking:** Deposit, withdraw, and claim rewards directly from the smart contract. Live APY display and a _Max_ button that accounts for gas fees.
-- **Wallet & Networks:** Support for MetaMask, Rabby, and WalletConnect; ENS name resolution; automatic unsupported network detection with a one-click _Switch Network_ prompt.
+- **Portfolio** — Multicall3 balances (native + ERC-20), DefiLlama USD prices, allocation table, historical value chart (Recharts).
+- **Swap** — LI.FI quotes, price impact, slippage tolerance, full lifecycle `allowance` → `approve` → `swap` with explorer-linked toasts.
+- **Staking** — Sepolia staking pool: live APY / staked balance / rewards; Stake, Unstake, Claim via `wagmi` writes + receipt tracking; Max-aware inputs.
+- **Wallet & networks** — RainbowKit (MetaMask, Rabby, WalletConnect, …); unsupported-chain detection with one-click **Switch Network**.
 
 ---
 
-### Tech Stack
+### Tech stack
 
-- **Frontend:** React 19, TypeScript, Next.js (App Router), TanStack Query
-- **Web3:** `wagmi`, `viem`, RainbowKit
-- **APIs:** 1inch / LI.FI API (swap routing), DefiLlama API (token prices)
-- **UI:** Tailwind CSS, `shadcn/ui`, Recharts
+| Layer | Choice |
+|-------|--------|
+| App | Next.js (App Router), React, TypeScript, Bun |
+| Data | TanStack Query |
+| Web3 | `wagmi`, `viem`, RainbowKit |
+| APIs | LI.FI (`li.quest`), DefiLlama |
+| UI | Tailwind CSS, shadcn/ui, Recharts |
+
+Architecture is **feature-based** (`features/wallet|portfolio|swap|staking`, `contracts/`, `config/`) so domains stay isolated and `useActiveAddress` feeds both live and demo modes.
 
 ---
 
-### Local Setup
+### Local setup
 
 ```bash
 git clone https://github.com/notsecret32/defi-dashboard.git
@@ -42,15 +48,27 @@ cd defi-dashboard
 bun install
 ```
 
-Create a `.env.local` file based on `.env.example`:
+Create `.env.local` (get a free WalletConnect Project ID at [reown.com](https://reown.com/)):
 
 ```env
 NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_project_id
-NEXT_PUBLIC_ALCHEMY_API_KEY=your_api_key
 ```
-
-Run the development server:
 
 ```bash
 bun dev
 ```
+
+Useful scripts: `bun run typecheck`, `bun run lint`, `bun run build`.
+
+---
+
+### Build stages (summary)
+
+1. Web3 providers + chains (Arbitrum, Base, Sepolia)  
+2. Dashboard shell, Connect, Demo Mode, Switch Network  
+3. Portfolio reads + chart  
+4. Swap (LI.FI + approve/swap)  
+5. Staking contract + Sepolia faucet  
+6. Mobile polish, preview GIF, Vercel + README live link  
+
+Details and checkboxes live in the Notion plan linked above.
