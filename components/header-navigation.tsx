@@ -19,7 +19,7 @@ export function HeaderNavigation() {
               <Link
                 href={item.href}
                 className={cn(
-                  "inline-flex w-[100px] items-center justify-center rounded-2xl px-5 py-3 text-sm uppercase transition-colors",
+                  "inline-flex w-25 items-center justify-center rounded-2xl px-5 py-3 text-sm uppercase transition-colors",
                   isActive
                     ? "bg-white/10 font-semibold text-foreground"
                     : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
