@@ -1,12 +1,15 @@
 import Image from "next/image"
 import Link from "next/link"
-import { AtSign, Code2, MessageCircle, Send, X } from "lucide-react"
+import { AtSign, Code2, Send, X } from "lucide-react"
 import { footerLinks } from "@/config/navigation"
 
 const social = [
-  { label: "GitHub", icon: Code2, href: "#" },
-  { label: "Discord", icon: MessageCircle, href: "#" },
-  { label: "Facebook", icon: AtSign, href: "#" },
+  {
+    label: "GitHub",
+    icon: Code2,
+    href: "https://github.com/notsecret32/defi-dashboard",
+  },
+  { label: "LinkedIn", icon: AtSign, href: "#" },
   { label: "Telegram", icon: Send, href: "#" },
   { label: "X", icon: X, href: "#" },
 ] as const
@@ -18,10 +21,10 @@ export function Footer() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-72 w-full max-w-2xl opacity-20 blur-3xl"
       >
-        <div className="absolute top-0 left-0 size-44 bg-gradient-to-b from-chart-2 to-chart-2/40" />
-        <div className="absolute top-0 left-36 size-44 bg-gradient-to-b from-chart-3 to-chart-3/40" />
-        <div className="absolute top-28 left-0 size-44 bg-gradient-to-b from-chart-4 to-chart-4/40" />
-        <div className="absolute top-28 left-36 size-44 bg-gradient-to-b from-chart-5 to-chart-5/40" />
+        <div className="absolute top-0 left-0 size-44 bg-linear-to-b from-chart-2 to-chart-2/40" />
+        <div className="absolute top-0 left-36 size-44 bg-linear-to-b from-chart-3 to-chart-3/40" />
+        <div className="absolute top-28 left-0 size-44 bg-linear-to-b from-chart-4 to-chart-4/40" />
+        <div className="absolute top-28 left-36 size-44 bg-linear-to-b from-chart-5 to-chart-5/40" />
       </div>
 
       <div className="relative mx-auto flex h-24 w-full max-w-7xl items-center justify-between gap-4 px-6">

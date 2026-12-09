@@ -1,15 +1,10 @@
 export const navigation = [
+  { label: "Home", href: "/" },
   { label: "Exchange", href: "/swap" },
-  { label: "Liquidity", href: "/liquidity" },
   { label: "Staking", href: "/staking" },
-  { label: "Farms", href: "/farms" },
-  { label: "Token", href: "/token" },
-  { label: "Referral", href: "/referral" },
 ] as const
 
 export const footerLinks = [
-  { label: "Developer", href: "#" },
-  { label: "Blog", href: "#" },
   { label: "FAQ", href: "#faq" },
   { label: "Privacy Policy", href: "#" },
   { label: "Terms of use", href: "#" },

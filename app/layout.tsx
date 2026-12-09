@@ -17,7 +17,7 @@ const unbounded = Unbounded({
 })
 
 export const metadata: Metadata = {
-  title: "StenBit — Swap like a pro",
+  title: "DeFi Dashboard — Swap like a pro",
   description:
     "Non-custodial DeFi swaps, liquidity, staking, and farms. Anytime. Anywhere.",
 }
@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "dark antialiased font-sans",
+        "dark font-sans antialiased",
         spaceGrotesk.variable,
         unbounded.variable
       )}
