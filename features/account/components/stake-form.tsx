@@ -94,7 +94,7 @@ export function StakeForm() {
 
   return (
     <FieldGroup className="gap-4">
-      <div className="flex flex-col gap-4 rounded-2xl bg-foreground px-4 py-4 text-background">
+      <div className="flex flex-col gap-4 rounded-lg bg-foreground px-4 py-4 text-background">
         <div className="flex items-center justify-between gap-3">
           <Select
             value={token.symbol}
@@ -145,7 +145,7 @@ export function StakeForm() {
         type="button"
         size="lg"
         disabled={!hasAmount}
-        className="h-16 w-full rounded-4xl text-base font-semibold tracking-wider uppercase"
+        className="h-16 w-full text-base font-semibold tracking-wider uppercase"
       >
         {hasAmount ? "Stake" : "Enter an amount"}
       </Button>

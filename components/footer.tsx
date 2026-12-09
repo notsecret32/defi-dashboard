@@ -45,7 +45,7 @@ export function Footer() {
             <Link
               key={link.label}
               href={link.href}
-              className="rounded-2xl px-5 py-3 text-sm tracking-wider text-foreground uppercase transition-colors hover:bg-white/5"
+              className="rounded-lg px-5 py-3 text-sm tracking-wider text-foreground uppercase transition-colors hover:bg-white/5"
             >
               {link.label}
             </Link>

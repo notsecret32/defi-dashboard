@@ -11,7 +11,7 @@ const ROWS = [
 
 export function StakingCard() {
   return (
-    <Panel className="flex flex-col gap-5 rounded-lg px-5 py-5">
+    <Panel className="flex flex-col gap-5 px-5 py-5">
       <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">
         Staking
       </h3>

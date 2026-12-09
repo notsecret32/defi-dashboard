@@ -9,10 +9,10 @@ const inputVariants = cva(
     variants: {
       variant: {
         // Soft dark field — Components → Input / Select in Figma
-        default: "rounded-2xl bg-secondary hover:bg-white/10",
+        default: "rounded-lg bg-secondary hover:bg-white/10",
         // Light surface used inside white token cards
         light:
-          "rounded-2xl bg-background/5 text-background placeholder:text-background/30 hover:bg-background/10 focus-visible:ring-primary/40",
+          "rounded-lg bg-background/5 text-background placeholder:text-background/30 hover:bg-background/10 focus-visible:ring-primary/40",
         // Large amount field inside You Get / You Send
         amount:
           "rounded-none border-0 bg-transparent p-0 text-right text-4xl font-semibold tracking-tight placeholder:text-background/30 focus-visible:ring-0",

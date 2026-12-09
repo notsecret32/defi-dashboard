@@ -34,14 +34,14 @@ export function Activity({ items = DEMO_ITEMS }: ActivityProps) {
       </h3>
 
       {isEmpty ? (
-        <Panel className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-lg px-5 py-8">
+        <Panel className="flex min-h-40 flex-col items-center justify-center gap-3 px-5 py-8">
           <div className="flex size-10 items-center justify-center rounded-full bg-chart-4/20 text-chart-4">
             <Info className="size-5" aria-hidden />
           </div>
           <p className="text-sm text-muted-foreground">No Operations Yet</p>
         </Panel>
       ) : (
-        <Panel className="flex flex-col gap-0 overflow-hidden rounded-lg p-0">
+        <Panel className="flex flex-col gap-0 overflow-hidden p-0">
           {items.map((item) => (
             <div
               key={`${item.pair}-${item.time}`}

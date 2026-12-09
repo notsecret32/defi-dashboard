@@ -20,7 +20,7 @@ export function LogoutButton() {
       type="button"
       variant="secondary"
       size="lg"
-      className="h-12 w-full rounded-lg uppercase tracking-wider"
+      className="h-12 w-full uppercase tracking-wider"
       onClick={handleLogout}
       disabled={isPending}
       aria-busy={isPending}

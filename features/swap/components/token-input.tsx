@@ -68,7 +68,7 @@ export function TokenInput({
   onTokenChange,
 }: TokenInputProps) {
   return (
-    <Field className="gap-3 rounded-2xl bg-foreground px-4 py-4 text-background">
+    <Field className="gap-3 rounded-lg bg-foreground px-4 py-4 text-background">
       <FieldLabel className="text-sm font-semibold text-background/50">
         {label}
       </FieldLabel>

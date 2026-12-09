@@ -16,9 +16,9 @@ export function AboutSwapsSection() {
         <div className="relative mx-auto w-full max-w-sm pt-2 pb-8">
           <div
             aria-hidden
-            className="absolute inset-x-3 top-6 bottom-0 rounded-2xl bg-white/10 shadow-2xl"
+            className="absolute inset-x-3 top-6 bottom-0 rounded-lg bg-white/10 shadow-2xl"
           />
-          <div className="relative overflow-hidden rounded-2xl border-4 border-foreground bg-card shadow-xl">
+          <div className="relative overflow-hidden rounded-lg border-4 border-foreground bg-card shadow-xl">
             <Image
               src="/landing/phone-swap.webp"
               alt="StenBit DeFi Swap interface"
@@ -39,14 +39,14 @@ export function AboutSwapsSection() {
             <button
               type="button"
               aria-label="Previous"
-              className="flex h-12 w-14 items-center justify-center rounded-2xl border-2 border-white/10 bg-secondary text-foreground transition-colors hover:bg-white/10"
+              className="flex h-12 w-14 items-center justify-center rounded-lg border-2 border-white/10 bg-secondary text-foreground transition-colors hover:bg-white/10"
             >
               <ChevronLeft className="size-6" />
             </button>
             <button
               type="button"
               aria-label="Next"
-              className="flex h-12 w-14 items-center justify-center rounded-2xl border-2 border-white/10 bg-secondary text-foreground transition-colors hover:bg-white/10"
+              className="flex h-12 w-14 items-center justify-center rounded-lg border-2 border-white/10 bg-secondary text-foreground transition-colors hover:bg-white/10"
             >
               <ChevronRight className="size-6" />
             </button>
@@ -71,7 +71,7 @@ export function AboutSwapsSection() {
           <Button
             asChild
             size="lg"
-            className="h-14 rounded-2xl bg-primary px-8 text-lg font-medium tracking-wider text-primary-foreground uppercase hover:brightness-110"
+            className="h-14 bg-primary px-8 text-lg font-medium tracking-wider text-primary-foreground uppercase hover:brightness-110"
           >
             <Link href="/swap">Swap now</Link>
           </Button>

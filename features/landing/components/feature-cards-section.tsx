@@ -42,15 +42,15 @@ export function FeatureCardsSection() {
       <Container padded={false} className="relative">
         <div
           aria-hidden
-          className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl bg-primary"
+          className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-lg bg-primary"
         />
-        <div className="relative rounded-2xl border-2 border-white bg-background p-4 sm:p-6">
+        <div className="relative rounded-lg border-2 border-white bg-background p-4 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
             {cards.map((card) => (
               <article
                 key={card.title}
                 className={cn(
-                  "relative flex min-h-72 flex-col overflow-hidden rounded-2xl border-4 border-white/10 p-7 transition-transform hover:-translate-y-1",
+                  "relative flex min-h-72 flex-col overflow-hidden rounded-lg border-4 border-white/10 p-7 transition-transform hover:-translate-y-1",
                   card.tint
                 )}
               >

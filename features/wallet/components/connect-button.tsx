@@ -10,7 +10,7 @@ import { formatAddress } from "@/lib/format"
 import { useRouter } from "next/navigation"
 
 const connectButtonVariants = cva(
-  "h-12 min-w-42 rounded-2xl px-6 text-sm font-medium tracking-wider",
+  "h-12 min-w-42 px-6 text-sm font-medium tracking-wider",
   {
     variants: {
       variant: {

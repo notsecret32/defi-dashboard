@@ -39,7 +39,7 @@ const selectTriggerVariants = cva(
       variant: {
         // Soft dark control — Components → Select (48px)
         default:
-          "rounded-2xl bg-secondary text-foreground hover:bg-white/10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
+          "rounded-lg bg-secondary text-foreground hover:bg-white/10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
         // Token chip on light You Get / You Send cards
         ghost:
           "rounded-full bg-transparent text-background hover:bg-background/5 focus-visible:ring-2 focus-visible:ring-primary/40",
@@ -101,7 +101,7 @@ function SelectContent({
         data-slot="select-content"
         data-align-trigger={position === "item-aligned"}
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-2xl border border-border bg-popover text-popover-foreground shadow-xl duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover text-popover-foreground shadow-xl duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
           className

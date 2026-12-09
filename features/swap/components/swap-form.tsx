@@ -136,7 +136,7 @@ export function SwapForm() {
       <Button
         type="button"
         size="lg"
-        className="h-16 w-full rounded-4xl text-base font-semibold tracking-wider uppercase"
+        className="h-16 w-full text-base font-semibold tracking-wider uppercase"
       >
         Swap
       </Button>

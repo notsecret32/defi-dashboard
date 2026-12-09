@@ -8,7 +8,7 @@ import { ConnectButton } from "@/features/wallet/components/connect-button"
 export function ConnectWalletPrompt() {
   return (
     <Centered>
-      <div className="flex size-16 items-center justify-center rounded-2xl bg-white/5">
+      <div className="flex size-16 items-center justify-center rounded-lg bg-white/5">
         <Wallet className="size-8 text-muted-foreground" aria-hidden />
       </div>
       <div className="flex max-w-md flex-col gap-3">

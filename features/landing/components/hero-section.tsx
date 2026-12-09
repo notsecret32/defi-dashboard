@@ -103,7 +103,7 @@ export function HeroSection() {
         <Button
           asChild
           size="lg"
-          className="h-14 rounded-2xl border-0 bg-primary px-8 text-lg font-medium tracking-wider text-primary-foreground uppercase shadow-xl shadow-primary/40 transition-transform hover:scale-105 hover:brightness-110"
+          className="h-14 border-0 bg-primary px-8 text-lg font-medium tracking-wider text-primary-foreground uppercase shadow-xl shadow-primary/40 transition-transform hover:scale-105 hover:brightness-110"
         >
           <Link href="/swap">
             Get started
