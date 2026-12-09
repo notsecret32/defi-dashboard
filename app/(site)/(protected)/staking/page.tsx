@@ -1,12 +1,20 @@
+import { Container } from "@/components/shared/container"
+import { PageHeading } from "@/components/shared/page-heading"
+import { Section } from "@/components/shared/section"
+import { StakeFaq } from "@/features/account/components/stake-faq"
+import { StakeForm } from "@/features/account/components/stake-form"
+
 export default function StakingPage() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-6 py-16 md:py-24">
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-        Staking
-      </h1>
-      <p className="mt-3 max-w-xl text-muted-foreground">
-        Staking pool and forms will live here.
-      </p>
-    </section>
+    <Section space="sm">
+      <Container width="narrow" className="flex flex-col gap-6">
+        <PageHeading title="Staking" />
+        <StakeForm />
+        <StakeFaq />
+        <p className="text-center text-sm text-muted-foreground">
+          By using the app, you confirm compliance with our Terms of Service.
+        </p>
+      </Container>
+    </Section>
   )
 }
