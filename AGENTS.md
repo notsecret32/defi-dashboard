@@ -14,7 +14,7 @@ Fetch that page via Notion MCP before planning or changing scope. Do not invent 
 Portfolio + learning vehicle for a **middle+/senior** Frontend / Web3 role:
 
 - Show production-shaped React/TS architecture (`features/`, typed contracts, multi-chain config).
-- Prove hands-on understanding of the Web3 stack (wagmi / viem / RainbowKit, Multicall, approve → swap, staking writes).
+- Prove hands-on understanding of the Web3 stack (wagmi / viem / Reown AppKit, Multicall, approve → swap, staking writes).
 - Stay explainable in interviews: the owner must be able to walk through every major hook and tradeoff.
 
 ### Mentor mode (default — see `.cursor/rules/mentor-mode.mdc`)
@@ -45,7 +45,7 @@ No app backend / DB. Browser talks to smart contracts + public crypto APIs.
 
 **Design:** Figma [DeFi Dashboard](https://www.figma.com/design/1w8KPqR6Mf845KUeYna1VI/DeFi-Dashboard) (`fileKey` `1w8KPqR6Mf845KUeYna1VI`). MVP screens from **UI Design** (Home / dashboard shell, Swap, Staking, wallet chrome). Out of MVP unless Notion changes: Game UI, Mobile, Extension, Telegram.
 
-**Stack:** Next.js App Router, React, TypeScript, Bun, Tailwind + shadcn/ui, TanStack Query, wagmi, viem, RainbowKit, Recharts, DefiLlama, LI.FI, Vercel.
+**Stack:** Next.js App Router, React, TypeScript, Bun, Tailwind + shadcn/ui, TanStack Query, wagmi, viem, Reown AppKit, Recharts, DefiLlama, LI.FI, Vercel.
 
 ---
 
@@ -64,7 +64,7 @@ Notion wins on scope/order. Figma wins on UI details. If Notion MCP is not on wo
 
 ## Development pipeline (Notion)
 
-1. Web3 layer — wagmi / viem / RainbowKit, SSR-safe providers, chains.
+1. Web3 layer — wagmi / viem / Reown AppKit, SSR-safe providers, chains.
 2. UI — Figma → shadcn, dark theme.
 3. Read path — balances, prices, skeletons / empty states.
 4. Write path — LI.FI + staking, toasts + explorer links, errors.
@@ -73,10 +73,10 @@ Notion wins on scope/order. Figma wins on UI details. If Notion MCP is not on wo
 ### Stage checklist (track against Notion; mark done only when true in repo)
 
 **Stage 1 — Infra & wallet (D1–2)**  
-`bun add wagmi viem @tanstack/react-query @rainbow-me/rainbowkit` · Reown Project ID · `.env.local` · `config/wagmi.ts` (Arbitrum, Base, Sepolia, `ssr: true`) · providers in root layout (cookie storage / hydration-safe) · forced dark `html`.
+`bun add wagmi viem @tanstack/react-query @reown/appkit @reown/appkit-adapter-wagmi` · Reown Project ID · `.env.local` (`NEXT_PUBLIC_PROJECT_ID`) · `config/wagmi.ts` (Arbitrum, Base, Sepolia, `ssr: true`, WagmiAdapter + cookie storage) · `ContextProvider` in root layout (`WagmiProvider` + `QueryClientProvider` + `createAppKit`, cookie hydration) · forced dark `html`.
 
 **Stage 2 — Shell & Demo (D3–4)**  
-Dashboard layout + nav (Portfolio / Swap / Staking) · RainbowKit `ConnectButton` themed · wrong-network → Switch Network · Demo Mode button.
+Dashboard layout + nav (Portfolio / Swap / Staking) · AppKit-backed `ConnectButton` themed · wrong-network → Switch Network · Demo Mode button.
 
 **Stage 3 — Portfolio (D5–7)**  
 Token config · `usePortfolioBalances` (native + Multicall ERC-20) · DefiLlama prices · USD summary + table · skeletons / empty · Recharts 7d/30d.
@@ -90,7 +90,7 @@ Deploy test ERC-20 + staking on Sepolia (Remix) · `contracts/addresses.ts` + AB
 **Stage 6 — Polish & ship (D13–14)**  
 Mobile 375px · `docs/preview.gif` · Vercel env · Live Demo link in README.
 
-Current repo snapshot: marketing landing under `app/(landing)/` + `features/landing/`; Web3 deps (`wagmi` / `viem` / RainbowKit) **not** installed yet — Stage 1 not started. Prefer Notion’s **feature tree** below over the stage-1 bullet that mentions a root `hooks/` folder (hooks live under `features/<domain>/hooks/`).
+Current repo snapshot: marketing landing under `app/(landing)/` + `features/landing/`; Stage 1 Web3 layer is in progress (`wagmi` / `viem` / Reown AppKit, `config/wagmi.ts`, `features/wallet` providers + Connect). Prefer Notion’s **feature tree** below over any leftover root `hooks/` wording (hooks live under `features/<domain>/hooks/`).
 
 ---
 
@@ -103,9 +103,9 @@ app/                         # routing + page composition only
     page.tsx                 # Portfolio /
     swap/page.tsx
     staking/page.tsx
-  layout.tsx                 # fonts, metadata, Web3Providers
+  layout.tsx                 # fonts, metadata, ContextProvider (AppKit + wagmi)
 features/
-  wallet/                    # Connect, NetworkSwitcher, DemoMode, useActiveAddress, Web3Providers
+  wallet/                    # Connect, NetworkSwitcher, DemoMode, useActiveAddress, ContextProvider
   portfolio/                 # chart, table, balances hooks, defillama service
   swap/                      # SwapCard, quotes, allowance, execute, lifi service
   staking/                   # card, forms, faucet, stake hooks
@@ -152,11 +152,11 @@ README must not claim Live Demo / GIF until they exist.
 ## Env
 
 ```env
-NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=...
+NEXT_PUBLIC_PROJECT_ID=...
 # Optional RPC keys if public endpoints are insufficient — document in .env.example when added
 ```
 
-Secrets only in `.env.local`. Ship `.env.example` without real values. WalletConnect / Reown: https://reown.com/
+Secrets only in `.env.local`. Ship `.env.example` without real values. Reown AppKit / WalletConnect Project ID: https://reown.com/
 
 ---
 

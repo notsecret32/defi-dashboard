@@ -4,6 +4,8 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import { headers } from "next/headers"
+import ContextProvider from "@/features/wallet/providers/context-provider"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -22,11 +24,14 @@ export const metadata: Metadata = {
     "Non-custodial DeFi swaps, liquidity, staking, and farms. Anytime. Anywhere.",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const headersList = await headers()
+  const cookies = headersList.get("cookie")
+
   return (
     <html
       lang="en"
@@ -39,7 +44,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider defaultTheme="dark" forcedTheme="dark">
-          {children}
+          <ContextProvider cookies={cookies}>{children}</ContextProvider>
         </ThemeProvider>
       </body>
     </html>

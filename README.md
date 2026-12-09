@@ -22,7 +22,7 @@ Non-custodial web interface for managing crypto assets on EVM networks (**Arbitr
 - **Portfolio** — Multicall3 balances (native + ERC-20), DefiLlama USD prices, allocation table, historical value chart (Recharts).
 - **Swap** — LI.FI quotes, price impact, slippage tolerance, full lifecycle `allowance` → `approve` → `swap` with explorer-linked toasts.
 - **Staking** — Sepolia staking pool: live APY / staked balance / rewards; Stake, Unstake, Claim via `wagmi` writes + receipt tracking; Max-aware inputs.
-- **Wallet & networks** — RainbowKit (MetaMask, Rabby, WalletConnect, …); unsupported-chain detection with one-click **Switch Network**.
+- **Wallet & networks** — Reown AppKit + wagmi (MetaMask, Rabby, WalletConnect, …); unsupported-chain detection with one-click **Switch Network**.
 
 ---
 
@@ -32,7 +32,7 @@ Non-custodial web interface for managing crypto assets on EVM networks (**Arbitr
 |-------|--------|
 | App | Next.js (App Router), React, TypeScript, Bun |
 | Data | TanStack Query |
-| Web3 | `wagmi`, `viem`, RainbowKit |
+| Web3 | `wagmi`, `viem`, Reown AppKit (`@reown/appkit` + wagmi adapter) |
 | APIs | LI.FI (`li.quest`), DefiLlama |
 | UI | Tailwind CSS, shadcn/ui, Recharts |
 
@@ -48,10 +48,10 @@ cd defi-dashboard
 bun install
 ```
 
-Create `.env.local` (get a free WalletConnect Project ID at [reown.com](https://reown.com/)):
+Create `.env.local` (get a free Reown Project ID at [reown.com](https://reown.com/)):
 
 ```env
-NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_project_id
+NEXT_PUBLIC_PROJECT_ID=your_project_id
 ```
 
 ```bash
