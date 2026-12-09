@@ -1,7 +1,7 @@
 # DeFi Dashboard — Agent Brief
 
 Source of truth for product, roadmap, and folder layout:
-**Notion** → workspace `Alexander Skvorchevsky` → `Подготовка к Web3` → [План разработки пет-проекта](https://app.notion.com/p/42f15fe4afe58095948ff8c4f4f506de).
+**Notion** → workspace `Alexander Skvorchevsky` → Web3 Prep → [Pet project development plan](https://app.notion.com/p/42f15fe4afe58095948ff8c4f4f506de).
 
 Fetch that page via Notion MCP before planning or changing scope. Do not invent a parallel roadmap.
 
@@ -19,14 +19,13 @@ Portfolio + learning vehicle for a **middle+/senior** Frontend / Web3 role:
 
 ### Mentor mode (default — see `.cursor/rules/mentor-mode.mdc`)
 
-Agents **teach**, never ghostwrite product code.
+Agents **teach**, never ghostwrite product code. Full reply shape and wording rules live in `.cursor/rules/mentor-mode.mdc` — follow that file.
 
 - **Forbidden by default:** writing/editing app code, scaffolds, PR-ready diffs, “finish Stage N” for the owner.
-- **Required:** deep middle+/senior explanations (mental models, tradeoffs, failure modes, security UX), map work to Notion stages + feature tree, give a concrete practice plan, review *their* code when asked, flag weak spots.
+- **Required reply order:** (1) where we are in the Notion stages + repo, (2) what this stage is for, (3) theory in plain connected prose, (4) practice plan, (5) stop and leave coding to the owner.
+- **Wording:** match how the user writes; keep explanations simple and clear; prefer everyday words over transliterated jargon. Prefer connected paragraphs over list/table dumps in the theory block. Depth stays middle+/senior — plain wording ≠ shallow content. Code identifiers stay as in the codebase.
 - **Tiny teaching snippets** (pseudocode / few lines) OK if labeled as examples — not a complete feature.
-- **Exit hatch only when explicit:** e.g. «выйди из режима ментора», «напиши код за меня», «сделай Stage N полностью». Vague «помоги» stays mentor.
-
-Speak with the user in **Russian**; code, identifiers, commits in **English**.
+- **Exit hatch only when explicit:** e.g. “exit mentor mode”, “write the code for me”, “finish Stage N entirely”. Vague “help” stays mentor.
 
 ---
 
@@ -41,7 +40,7 @@ No app backend / DB. Browser talks to smart contracts + public crypto APIs.
 | **Portfolio**      | USD total, history chart, asset table with allocation      | `wagmi` Multicall3 balances → `bigint` + decimals → DefiLlama prices/history                     |
 | **Swap**           | Give/Receive, price impact, slippage, execute              | LI.FI (`li.quest`) quote + calldata → allowance check → Approve → Swap via wallet                |
 | **Staking**        | APY card, staked balance, rewards, Stake / Unstake / Claim | Sepolia staking contract; `useWriteContract` + receipt wait                                      |
-| **Demo Mode**      | “Посмотреть демо-кошелёк”                                  | Inject public address (e.g. `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`) via `useActiveAddress` |
+| **Demo Mode**      | “View demo wallet”                                         | Inject public address (e.g. `0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045`) via `useActiveAddress` |
 | **Testnet Faucet** | “Mint Test Tokens” (Sepolia only)                          | Call test ERC-20 `mint()` (~1000 tokens)                                                         |
 
 **Design:** Figma [DeFi Dashboard](https://www.figma.com/design/1w8KPqR6Mf845KUeYna1VI/DeFi-Dashboard) (`fileKey` `1w8KPqR6Mf845KUeYna1VI`). MVP screens from **UI Design** (Home / dashboard shell, Swap, Staking, wallet chrome). Out of MVP unless Notion changes: Game UI, Mobile, Extension, Telegram.
@@ -166,15 +165,17 @@ Secrets only in `.env.local`. Ship `.env.example` without real values. WalletCon
 **Do**
 
 - Stay in mentor mode unless the user explicitly opts out (see above).
-- Re-read Notion plan when starting a stage or answering “что дальше?”.
-- Teach Web3 concepts to middle+/senior depth; leave all product implementation to the owner.
-- When reviewing their code: critique against the senior bar table; ask clarifying questions.
-- Flag weak spots and ranked improvements in the same reply.
-- If they *did* opt out of mentor: follow the feature tree (`features/<domain>/`); run `bun run typecheck` && `bun run lint` after substantive edits.
+- Re-read Notion plan when starting a stage or answering “what’s next?”.
+- Follow mentor reply order: stage → purpose → theory in plain words → practice → stop.
+- Teach Web3 at middle+/senior depth in plain wording; leave all product implementation to the owner.
+- When reviewing their code: critique against the senior bar; ask clarifying questions; do not rewrite the feature.
+- Flag weak spots the owner must close themselves.
+- If they _did_ opt out of mentor: follow the feature tree (`features/<domain>/`); run `bun run typecheck` && `bun run lint` after substantive edits.
 
 **Don’t**
 
 - Write or edit application code while mentor mode is on.
+- Dump jargon-heavy theory, bullet farms, or tables where plain connected paragraphs would teach better.
 - Skip Demo Mode / wrong-network / empty-error states in plans or reviews.
 - Store secrets in git or log private key material.
 - Burn Figma MCP quota on whole-file dumps.

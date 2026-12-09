@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Sources of truth
 
-1. Notion workspace **`Alexander Skvorchevsky`** → `Подготовка к Web3` → [План разработки пет-проекта](https://app.notion.com/p/42f15fe4afe58095948ff8c4f4f506de) — product, stages, folder tree. Fetch before planning.
+1. Notion workspace **`Alexander Skvorchevsky`** → Web3 Prep → [Pet project development plan](https://app.notion.com/p/42f15fe4afe58095948ff8c4f4f506de) — product, stages, folder tree. Fetch before planning.
 2. Figma `1w8KPqR6Mf845KUeYna1VI` (**UI Design** only) — visuals.
 3. Repo on disk — implementation. Prefer Notion feature tree for new code.
 
