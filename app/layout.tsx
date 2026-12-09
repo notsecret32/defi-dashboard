@@ -1,17 +1,26 @@
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
+import { Space_Grotesk, Unbounded } from "next/font/google"
+import type { Metadata } from "next"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const spaceGroteskHeading = Space_Grotesk({subsets:['latin'],variable:'--font-heading'});
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-sans",
 })
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+})
+
+export const metadata: Metadata = {
+  title: "StenBit — Swap like a pro",
+  description:
+    "Non-custodial DeFi swaps, liquidity, staking, and farms. Anytime. Anywhere.",
+}
 
 export default function RootLayout({
   children,
@@ -22,10 +31,16 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable, spaceGroteskHeading.variable)}
+      className={cn(
+        "dark antialiased font-sans",
+        spaceGrotesk.variable,
+        unbounded.variable
+      )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider defaultTheme="dark" forcedTheme="dark">
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -9,8 +9,8 @@ export function HeaderNavigation() {
   const pathname = usePathname()
 
   return (
-    <nav className="h-16 rounded-2xl bg-card p-2">
-      <ul className="flex h-full items-center gap-1">
+    <nav className="hidden h-16 items-center rounded-2xl bg-white/5 px-3 backdrop-blur-md md:flex">
+      <ul className="flex h-full items-center gap-0.5">
         {navigation.map((item) => {
           const isActive = pathname === item.href
 
@@ -19,10 +19,10 @@ export function HeaderNavigation() {
               <Link
                 href={item.href}
                 className={cn(
-                  "inline-flex w-25 items-center justify-center rounded-2xl py-3 uppercase",
+                  "inline-flex h-full items-center justify-center rounded-2xl px-5 py-3 text-sm uppercase transition-colors",
                   isActive
-                    ? "bg-accent font-semibold text-secondary-foreground"
-                    : "text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
+                    ? "bg-white/10 font-semibold text-foreground"
+                    : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                 )}
               >
                 {item.label}

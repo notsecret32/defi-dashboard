@@ -1,0 +1,56 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="25.849" viewBox="0 0 32 25.849" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group">
+<g id="Vector">
+<path d="M0 7.17119L16.0826 6.45625L32 7.17119L16 25.849L0 7.17119Z" fill="#FF9029"/>
+<mask id="stroke0_0_177" fill="white">
+<path d="M0 7.17119L16.0826 6.45625L32 7.17119L16 25.849L0 7.17119Z"/>
+</mask>
+<path d="M0 7.17119L16.0826 6.45625L32 7.17119L16 25.849L0 7.17119Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke0_0_177)"/>
+</g>
+<g id="Vector_2">
+<path d="M32 7.17119H0L5.10712 0H26.8929L32 7.17119Z" fill="#FFD029"/>
+<mask id="stroke1_0_177" fill="white">
+<path d="M32 7.17119H0L5.10712 0H26.8929L32 7.17119Z"/>
+</mask>
+<path d="M32 7.17119H0L5.10712 0H26.8929L32 7.17119Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke1_0_177)"/>
+</g>
+<g id="Vector_3">
+<path d="M26.8929 2.38419e-07V7.17119H32L26.8929 2.38419e-07Z" fill="#FFA929"/>
+<mask id="stroke2_0_177" fill="white">
+<path d="M26.8929 2.38419e-07V7.17119H32L26.8929 2.38419e-07Z"/>
+</mask>
+<path d="M26.8929 2.38419e-07V7.17119H32L26.8929 2.38419e-07Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke2_0_177)"/>
+</g>
+<g id="Vector_4">
+<use xlink:href="#stroke3_0_177" fill="#FFA929"/>
+<mask id="stroke4_0_177" fill="white">
+<use xlink:href="#stroke3_0_177"/>
+</mask>
+<path d="M26.8644 7.22012L16 25.849L31.8604 7.33412C31.9152 7.27006 31.8698 7.17119 31.7854 7.17119H26.9496C26.9145 7.17119 26.882 7.18981 26.8644 7.22012Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke4_0_177)"/>
+</g>
+<g id="Vector_5">
+<path d="M5.10712 2.38419e-07H26.8929L16 25.849L5.10712 2.38419e-07Z" fill="#FFD029"/>
+<mask id="stroke5_0_177" fill="white">
+<path d="M5.10712 2.38419e-07H26.8929L16 25.849L5.10712 2.38419e-07Z"/>
+</mask>
+<path d="M5.10712 2.38419e-07H26.8929L16 25.849L5.10712 2.38419e-07Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke5_0_177)"/>
+</g>
+<g id="Vector_6">
+<path d="M23.8709 7.17119L26.8929 2.38419e-07H5.10712L8.12906 7.17119H23.8709Z" fill="#FFEA29"/>
+<mask id="stroke6_0_177" fill="white">
+<path d="M23.8709 7.17119L26.8929 2.38419e-07H5.10712L8.12906 7.17119H23.8709Z"/>
+</mask>
+<path d="M23.8709 7.17119L26.8929 2.38419e-07H5.10712L8.12906 7.17119H23.8709Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke6_0_177)"/>
+</g>
+<g id="Vector_7">
+<path d="M8.12906 7.17119L16 2.38419e-07L23.8709 7.17119H8.12906Z" fill="#FFD029"/>
+<mask id="stroke7_0_177" fill="white">
+<path d="M8.12906 7.17119L16 2.38419e-07L23.8709 7.17119H8.12906Z"/>
+</mask>
+<path d="M8.12906 7.17119L16 2.38419e-07L23.8709 7.17119H8.12906Z" stroke-width="2" stroke="white" stroke-opacity="0.08" mask="url(#stroke7_0_177)"/>
+</g>
+</g>
+<defs>
+<path id="stroke3_0_177" d="M26.8644 7.22012L16 25.849L31.8604 7.33412C31.9152 7.27006 31.8698 7.17119 31.7854 7.17119H26.9496C26.9145 7.17119 26.882 7.18981 26.8644 7.22012Z"/>
+</defs>
+</svg>

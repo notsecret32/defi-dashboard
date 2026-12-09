@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 
 export default function LandingLayout({
@@ -6,9 +7,20 @@ export default function LandingLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="mx-auto max-w-7xl">
-      <Header />
-      {children}
+    <div className="relative min-h-svh overflow-x-hidden bg-background">
+      <div
+        aria-hidden
+        className="landing-glow pointer-events-none absolute inset-0"
+      />
+      <div
+        aria-hidden
+        className="landing-bg pointer-events-none absolute inset-0 opacity-25 mix-blend-screen"
+      />
+      <div className="relative">
+        <Header />
+        <main>{children}</main>
+        <Footer />
+      </div>
     </div>
   )
 }

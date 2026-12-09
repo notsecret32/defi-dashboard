@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Crypto Icons" filter="url(#filter0_f_0_252)">
+<circle id="Box" cx="25" cy="25" r="20" fill="#22A079"/>
+<path id="Logo" d="M27.707 18.4017V21.7254L27.7105 21.729C33.7746 22.0132 38.3333 23.2398 38.3333 24.7038C38.3333 26.1715 33.7746 27.3945 27.7105 27.6787V38.3333H22.3072V27.6787C16.236 27.3909 11.6667 26.1679 11.6667 24.7002C11.6667 23.2326 16.2324 22.0096 22.3072 21.7254V18.4017H14.833V13.3333H35.1811V18.4017H27.707ZM27.707 26.765V26.7686V26.7722C33.0608 26.5276 37.0576 25.5779 37.0576 24.4412C37.0576 23.3046 33.0643 22.3549 27.707 22.1103V25.8225C27.5515 25.8369 26.7175 25.9089 25.0495 25.9089C23.6607 25.9089 22.6535 25.8477 22.3036 25.8225V22.1067C16.9392 22.3477 12.9318 23.301 12.9318 24.4376C12.9318 25.5779 16.9357 26.5276 22.3036 26.7686V26.765C22.65 26.783 23.6289 26.8225 25.0247 26.8225C26.7705 26.8225 27.555 26.7758 27.707 26.765Z" fill-rule="evenodd" clip-rule="evenodd" fill="#EAECEF"/>
+</g>
+<defs>
+<filter id="filter0_f_0_252" x="0" y="0" width="50" height="50" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.5" result="effect1_foregroundBlur_0_252"/>
+</filter>
+</defs>
+</svg>
