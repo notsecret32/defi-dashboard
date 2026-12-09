@@ -3,6 +3,7 @@
 import { useSyncExternalStore, type ReactNode } from "react"
 import { useConnection } from "wagmi"
 
+import { Centered } from "@/components/shared/centered"
 import { ConnectWalletPrompt } from "@/features/wallet/components/connect-wallet-prompt"
 
 const emptySubscribe = () => () => {}
@@ -20,13 +21,9 @@ export function RequireWallet({ children }: { children: ReactNode }) {
 
   if (!mounted || isSettling) {
     return (
-      <section
-        className="mx-auto flex min-h-[60svh] w-full max-w-7xl items-center justify-center px-6 py-24"
-        aria-busy
-        aria-label="Checking wallet connection"
-      >
+      <Centered aria-busy aria-label="Checking wallet connection">
         <div className="size-8 animate-pulse rounded-full bg-white/10" />
-      </section>
+      </Centered>
     )
   }
 

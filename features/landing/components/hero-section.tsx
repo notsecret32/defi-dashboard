@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+
+import { Section } from "@/components/shared/section"
 import { Button } from "@/components/ui/button"
 
 const floatingIcons = [
@@ -38,7 +40,10 @@ const floatingIcons = [
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden px-6 pt-28 pb-24 md:pt-32 md:pb-28">
+    <Section
+      space="none"
+      className="relative isolate overflow-hidden px-6 pt-28 pb-24 md:pt-32 md:pb-28"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 z-0 opacity-15"
@@ -106,6 +111,6 @@ export function HeroSection() {
           </Link>
         </Button>
       </div>
-    </section>
+    </Section>
   )
 }

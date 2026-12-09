@@ -1,12 +1,18 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+
+import { Container } from "@/components/shared/container"
+import { Section } from "@/components/shared/section"
 import { Button } from "@/components/ui/button"
 
 export function AboutSwapsSection() {
   return (
-    <section className="relative px-6 py-16 md:py-24">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <Section className="relative px-6">
+      <Container
+        padded={false}
+        className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+      >
         <div className="relative mx-auto w-full max-w-sm pt-2 pb-8">
           <div
             aria-hidden
@@ -70,7 +76,7 @@ export function AboutSwapsSection() {
             <Link href="/swap">Swap now</Link>
           </Button>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }

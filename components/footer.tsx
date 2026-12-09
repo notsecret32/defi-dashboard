@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { AtSign, Code2, Send, X } from "lucide-react"
+
+import { Container } from "@/components/shared/container"
 import { footerLinks } from "@/config/navigation"
 
 const social = [
@@ -27,7 +29,7 @@ export function Footer() {
         <div className="absolute top-28 left-36 size-44 bg-linear-to-b from-chart-5 to-chart-5/40" />
       </div>
 
-      <div className="relative mx-auto flex h-24 w-full max-w-7xl items-center justify-between gap-4 px-6">
+      <Container className="relative flex h-24 items-center justify-between gap-4">
         <Link href="/" aria-label="StenBit home" className="shrink-0">
           <Image
             src="/landing/diamond.svg"
@@ -62,7 +64,7 @@ export function Footer() {
             </Link>
           ))}
         </div>
-      </div>
+      </Container>
     </footer>
   )
 }

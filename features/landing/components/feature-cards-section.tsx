@@ -1,5 +1,8 @@
 import Link from "next/link"
 import { Code2, Diamond, Shield, Wallet } from "lucide-react"
+
+import { Container } from "@/components/shared/container"
+import { Section } from "@/components/shared/section"
 import { cn } from "@/lib/utils"
 
 const cards = [
@@ -35,8 +38,8 @@ const cards = [
 
 export function FeatureCardsSection() {
   return (
-    <section className="px-6 py-10 md:py-16">
-      <div className="relative mx-auto w-full max-w-7xl">
+    <Section space="tight" className="px-6">
+      <Container padded={false} className="relative">
         <div
           aria-hidden
           className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl bg-primary"
@@ -76,7 +79,7 @@ export function FeatureCardsSection() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }

@@ -1,12 +1,14 @@
 import Image from "next/image"
 import Link from "next/link"
+
+import { Container } from "@/components/shared/container"
 import { HeaderNavigation } from "@/components/header-navigation"
 import { ConnectButton } from "@/features/wallet/components/connect-button"
 
 export function Header() {
   return (
     <header className="relative z-10 h-24 w-full">
-      <div className="relative mx-auto flex h-full w-full max-w-7xl items-center justify-between px-6">
+      <Container className="relative flex h-full items-center justify-between">
         <Link
           href="/"
           aria-label="DeFi Dashboard home"
@@ -27,7 +29,7 @@ export function Header() {
         </div>
 
         <ConnectButton variant="outline" />
-      </div>
+      </Container>
     </header>
   )
 }

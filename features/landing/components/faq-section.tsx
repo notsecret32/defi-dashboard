@@ -1,3 +1,5 @@
+import { Container } from "@/components/shared/container"
+import { Section } from "@/components/shared/section"
 import {
   Accordion,
   AccordionContent,
@@ -8,8 +10,8 @@ import { faqItems } from "@/config/navigation"
 
 export function FaqSection() {
   return (
-    <section id="faq" className="px-6 py-16 md:py-24">
-      <div className="mx-auto w-full max-w-7xl">
+    <Section id="faq" className="px-6">
+      <Container padded={false}>
         <h2 className="mb-10 text-center font-display text-4xl font-bold tracking-wide text-foreground sm:text-6xl md:mb-14 md:text-7xl">
           Got questions?
         </h2>
@@ -35,7 +37,7 @@ export function FaqSection() {
             </AccordionItem>
           ))}
         </Accordion>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }
