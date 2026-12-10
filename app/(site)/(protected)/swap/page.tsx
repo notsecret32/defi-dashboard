@@ -1,7 +1,7 @@
+import { SwapForm } from "@/features/swap/components/swap-form"
+import { Section } from "@/components/shared/section"
 import { Container } from "@/components/shared/container"
 import { PageHeading } from "@/components/shared/page-heading"
-import { Section } from "@/components/shared/section"
-import { SwapForm } from "@/features/swap/components/swap-form"
 
 export default function SwapPage() {
   return (

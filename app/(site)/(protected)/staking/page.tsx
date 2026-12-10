@@ -1,8 +1,8 @@
-import { Container } from "@/components/shared/container"
-import { PageHeading } from "@/components/shared/page-heading"
-import { Section } from "@/components/shared/section"
 import { StakeFaq } from "@/features/account/components/stake-faq"
 import { StakeForm } from "@/features/account/components/stake-form"
+import { Section } from "@/components/shared/section"
+import { Container } from "@/components/shared/container"
+import { PageHeading } from "@/components/shared/page-heading"
 
 export default function StakingPage() {
   return (
