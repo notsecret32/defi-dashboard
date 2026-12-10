@@ -1,11 +1,12 @@
 "use client"
 
+import { useConnection } from "wagmi"
 import { User, Wallet } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useAppKit } from "@reown/appkit/react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Button } from "@/components/ui/button"
-import { useAppKit, useAppKitAccount } from "@reown/appkit/react"
-import { useRouter } from "next/navigation"
 
 const connectButtonVariants = cva(
   "h-12 px-6 text-sm font-medium tracking-wider uppercase",
@@ -30,7 +31,7 @@ export function ConnectButton({
 }: Pick<ConnectButtonProps, "variant">) {
   const router = useRouter()
   const { open } = useAppKit()
-  const { isConnected } = useAppKitAccount()
+  const { isConnected } = useConnection()
 
   const label = isConnected ? "Account" : "Connect"
   const Icon = isConnected ? User : Wallet

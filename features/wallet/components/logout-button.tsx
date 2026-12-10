@@ -1,14 +1,15 @@
 "use client"
 
+import { useConnection } from "wagmi"
 import { LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useDisconnect } from "@reown/appkit/react"
 
 import { Button } from "@/components/ui/button"
-import { useAppKitAccount, useDisconnect } from "@reown/appkit/react"
 
 export function LogoutButton() {
   const router = useRouter()
-  const { isConnected } = useAppKitAccount()
+  const { isConnected } = useConnection()
   const { disconnect } = useDisconnect()
 
   const handleLogout = async () => {
