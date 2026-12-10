@@ -9,12 +9,12 @@ export default function SiteLayout({
   return (
     <div className="relative min-h-svh overflow-x-hidden bg-background">
       <div
-        aria-hidden
         className="landing-glow pointer-events-none absolute inset-0"
+        aria-hidden
       />
       <div
-        aria-hidden
         className="landing-bg pointer-events-none absolute inset-0 opacity-25 mix-blend-screen"
+        aria-hidden
       />
       <div className="relative flex min-h-svh flex-col">
         <Header />

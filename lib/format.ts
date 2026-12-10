@@ -1,8 +1,6 @@
-import type { Address } from "viem"
-
 /** Shorten a wallet address for UI: `0xd8dA…6045`. */
 export function formatAddress(
-  address: Address | string,
+  address: string,
   leading = 6,
   trailing = 4
 ): string {

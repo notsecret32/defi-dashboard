@@ -1,0 +1,14 @@
+---
+description: Verify pet-project progress against the Notion plan when needed
+alwaysApply: true
+---
+
+# Notion plan sync
+
+When planning work, changing scope, or checking whether this pet project is on track, fetch and follow the Notion page:
+
+[Pet project development plan](https://app.notion.com/p/42f15fe4afe58095948ff8c4f4f506de)
+
+(Workspace: `Alexander Skvorchevsky` → Web3 Prep.)
+
+Do not invent milestones, stages, or folder layout that contradict that plan. If Notion MCP is connected to a different workspace, ask the user to reconnect.

@@ -28,15 +28,13 @@ Non-custodial web interface for managing crypto assets on EVM networks (**Arbitr
 
 ### Tech stack
 
-| Layer | Choice |
-|-------|--------|
-| App | Next.js (App Router), React, TypeScript, Bun |
-| Data | TanStack Query |
-| Web3 | `wagmi`, `viem`, Reown AppKit (`@reown/appkit` + wagmi adapter) |
-| APIs | LI.FI (`li.quest`), DefiLlama |
-| UI | Tailwind CSS, shadcn/ui, Recharts |
-
-Architecture is **feature-based** (`features/wallet|portfolio|swap|staking`, `contracts/`, `config/`) so domains stay isolated and `useActiveAddress` feeds both live and demo modes.
+| Layer | Choice                                                          |
+| ----- | --------------------------------------------------------------- |
+| App   | Next.js (App Router), React, TypeScript, Bun                    |
+| Data  | TanStack Query                                                  |
+| Web3  | `wagmi`, `viem`, Reown AppKit (`@reown/appkit` + wagmi adapter) |
+| APIs  | LI.FI (`li.quest`), DefiLlama                                   |
+| UI    | Tailwind CSS, shadcn/ui, Recharts                               |
 
 ---
 
@@ -64,11 +62,11 @@ Useful scripts: `bun run typecheck`, `bun run lint`, `bun run build`.
 
 ### Build stages (summary)
 
-1. Web3 providers + chains (Arbitrum, Base, Sepolia)  
-2. Dashboard shell, Connect, Demo Mode, Switch Network  
-3. Portfolio reads + chart  
-4. Swap (LI.FI + approve/swap)  
-5. Staking contract + Sepolia faucet  
-6. Mobile polish, preview GIF, Vercel + README live link  
+1. Web3 providers + chains (Arbitrum, Base, Sepolia)
+2. Dashboard shell, Connect, Demo Mode, Switch Network
+3. Portfolio reads + chart
+4. Swap (LI.FI + approve/swap)
+5. Staking contract + Sepolia faucet
+6. Mobile polish, preview GIF, Vercel + README live link
 
 Details and checkboxes live in the Notion plan linked above.

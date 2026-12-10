@@ -1,14 +1,8 @@
 "use client"
 
 import { User } from "lucide-react"
-import { useConnection } from "wagmi"
-
-import { formatAddress } from "@/lib/format"
 
 export function Profile() {
-  const { address } = useConnection()
-  const name = address ? formatAddress(address, 4, 4) : "Wallet"
-
   return (
     <div className="flex items-center gap-4 sm:gap-6">
       <div
@@ -19,7 +13,7 @@ export function Profile() {
       </div>
 
       <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-        {name}
+        Wallet
       </h2>
     </div>
   )
