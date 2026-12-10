@@ -1,12 +1,14 @@
 "use client"
 
-import { Wallet } from "lucide-react"
+import { User, Wallet } from "lucide-react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Button } from "@/components/ui/button"
+import { useAppKit, useAppKitAccount } from "@reown/appkit/react"
+import { useRouter } from "next/navigation"
 
 const connectButtonVariants = cva(
-  "h-12 min-w-42 px-6 text-sm font-medium tracking-wider uppercase",
+  "h-12 px-6 text-sm font-medium tracking-wider uppercase",
   {
     variants: {
       variant: {
@@ -26,16 +28,31 @@ type ConnectButtonProps = VariantProps<typeof connectButtonVariants>
 export function ConnectButton({
   variant = "default",
 }: Pick<ConnectButtonProps, "variant">) {
+  const router = useRouter()
+  const { open } = useAppKit()
+  const { isConnected } = useAppKitAccount()
+
+  const label = isConnected ? "Account" : "Connect"
+  const Icon = isConnected ? User : Wallet
+
+  const handleClick = () => {
+    if (isConnected) {
+      router.push("/account")
+    } else {
+      open({ view: "Connect", namespace: "eip155" })
+    }
+  }
+
   return (
     <Button
-      type="button"
+      aria-label={label}
+      className={connectButtonVariants({ variant })}
       variant={variant === "outline" ? "outline" : "default"}
       size="lg"
-      className={connectButtonVariants({ variant })}
-      aria-label="Connect"
+      onClick={handleClick}
     >
-      <Wallet className="size-5" aria-hidden />
-      <span>Connect</span>
+      <Icon className="size-5" aria-hidden />
+      <span>{label}</span>
     </Button>
   )
 }
