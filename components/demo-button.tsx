@@ -1,6 +1,9 @@
 "use client"
 
+import { Sparkles, X } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { useSession } from "@/providers/session-provider"
 
 export function DemoButton() {
@@ -15,13 +18,27 @@ export function DemoButton() {
 
   return (
     <Button
-      variant="outline"
-      size="sm"
-      className="relative z-10"
+      variant={isDemo ? "outline" : "secondary"}
+      size="lg"
       loading={loading}
+      icon={
+        isDemo ? (
+          <X className="size-4" aria-hidden />
+        ) : (
+          <Sparkles className="size-4" aria-hidden />
+        )
+      }
+      aria-label={isDemo ? "Exit demo mode" : "Enter demo mode"}
+      aria-pressed={isDemo}
+      className={cn(
+        "relative z-10 h-12 px-5 text-sm font-medium tracking-wider uppercase",
+        isDemo
+          ? "border-primary/50 bg-accent text-accent-foreground hover:bg-accent/80 dark:border-primary/50 dark:bg-accent dark:text-accent-foreground dark:hover:bg-accent/80"
+          : "bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground dark:bg-white/5 dark:hover:bg-white/10"
+      )}
       onClick={isDemo ? exitDemo : () => enterDemo()}
     >
-      {isDemo ? "Exit demo" : "Demo"}
+      {isDemo ? "Exit" : "Demo"}
     </Button>
   )
 }

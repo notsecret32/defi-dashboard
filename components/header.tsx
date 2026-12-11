@@ -29,7 +29,7 @@ export function Header() {
           <HeaderNavigation />
         </div>
 
-        <div>
+        <div className="relative z-10 flex shrink-0 items-center gap-2 sm:gap-3">
           <DemoButton />
           <ConnectButton variant="outline" />
         </div>
