@@ -9,18 +9,17 @@ import { useSession } from "@/providers/session-provider"
 export function DemoButton() {
   const { session, capabilities, enterDemo, exitDemo } = useSession()
 
-  const loading =
-    session.kind === "wallet" ||
-    session.kind === "connecting" ||
-    session.kind === "reconnecting"
-
   const isDemo = capabilities.isDemo
+  const isWallet = session.kind === "wallet"
+  const isLoading =
+    session.kind === "connecting" || session.kind === "reconnecting"
 
   return (
     <Button
       variant={isDemo ? "outline" : "secondary"}
       size="lg"
-      loading={loading}
+      loading={isLoading}
+      disabled={isWallet}
       icon={
         isDemo ? (
           <X className="size-4" aria-hidden />

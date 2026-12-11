@@ -40,16 +40,18 @@ export function resolveSession({
     }
   }
 
-  if (status === "connecting" || status === "reconnecting") {
-    return { kind: status }
-  }
-
+  // Demo before connecting/reconnecting: wagmi often reports reconnecting on
+  // mount while it checks storage — that must not hide an intentional demo.
   if (isDemoMode) {
     return {
       kind: "demo",
       address: DEMO_ADDRESS,
       chainId: demoChainId,
     }
+  }
+
+  if (status === "connecting" || status === "reconnecting") {
+    return { kind: status }
   }
 
   return { kind: "disconnected" }
