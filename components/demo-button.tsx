@@ -6,35 +6,22 @@ import { useSession } from "@/providers/session-provider"
 export function DemoButton() {
   const { session, capabilities, enterDemo, exitDemo } = useSession()
 
-  if (session.kind === "wallet") {
-    return null
-  }
+  const loading =
+    session.kind === "wallet" ||
+    session.kind === "connecting" ||
+    session.kind === "reconnecting"
 
-  if (session.kind === "connecting" || session.kind === "reconnecting") {
-    return null
-  }
-
-  if (capabilities.isDemo) {
-    return (
-      <Button
-        variant="outline"
-        size="sm"
-        className="relative z-10"
-        onClick={exitDemo}
-      >
-        Exit demo
-      </Button>
-    )
-  }
+  const isDemo = capabilities.isDemo
 
   return (
     <Button
       variant="outline"
       size="sm"
       className="relative z-10"
-      onClick={() => enterDemo()}
+      loading={loading}
+      onClick={isDemo ? exitDemo : () => enterDemo()}
     >
-      Demo
+      {isDemo ? "Exit demo" : "Demo"}
     </Button>
   )
 }

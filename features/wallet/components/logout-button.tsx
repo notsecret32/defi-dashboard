@@ -23,10 +23,10 @@ export function LogoutButton() {
       variant="secondary"
       size="lg"
       className="h-12 w-full tracking-wider uppercase"
+      icon={<LogOut className="size-4" aria-hidden />}
       onClick={handleLogout}
       disabled={!isConnected}
     >
-      <LogOut className="size-4" aria-hidden />
       Logout
     </Button>
   )

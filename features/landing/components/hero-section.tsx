@@ -107,7 +107,7 @@ export function HeroSection() {
         >
           <Link href="/swap">
             Get started
-            <ArrowRight className="size-5" />
+            <ArrowRight className="size-5" aria-hidden />
           </Link>
         </Button>
       </div>

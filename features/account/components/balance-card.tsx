@@ -25,9 +25,8 @@ export function BalanceCard() {
         size="icon-sm"
         disabled
         aria-label="Copy wallet address"
-      >
-        <Copy className="size-4" aria-hidden />
-      </Button>
+        icon={<Copy className="size-4" aria-hidden />}
+      />
     </Panel>
   )
 }

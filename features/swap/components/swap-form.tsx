@@ -115,9 +115,8 @@ export function SwapForm() {
             onClick={flipTokens}
             className="size-12 rounded-full border-0 bg-card bg-clip-border text-foreground shadow-none ring-4 ring-background hover:bg-card hover:brightness-125"
             aria-label="Flip tokens"
-          >
-            <ArrowDownUp className="size-5" aria-hidden />
-          </Button>
+            icon={<ArrowDownUp className="size-5" aria-hidden />}
+          />
         </div>
 
         <TokenInput

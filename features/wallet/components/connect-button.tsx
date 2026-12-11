@@ -50,10 +50,10 @@ export function ConnectButton({
       className={connectButtonVariants({ variant })}
       variant={variant === "outline" ? "outline" : "default"}
       size="lg"
+      icon={<Icon className="size-5" aria-hidden />}
       onClick={handleClick}
     >
-      <Icon className="size-5" aria-hidden />
-      <span>{label}</span>
+      {label}
     </Button>
   )
 }
