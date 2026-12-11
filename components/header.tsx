@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { DemoButton } from "@/components/demo-button"
 import { Container } from "@/components/shared/container"
 import { HeaderNavigation } from "@/components/header-navigation"
 import { ConnectButton } from "@/features/wallet/components/connect-button"
@@ -27,6 +28,8 @@ export function Header() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <HeaderNavigation />
         </div>
+
+        <DemoButton />
 
         <ConnectButton variant="outline" />
       </Container>

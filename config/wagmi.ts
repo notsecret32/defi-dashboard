@@ -1,6 +1,6 @@
 import { cookieStorage, createStorage } from "@wagmi/core"
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi"
-import { mainnet, arbitrum, AppKitNetwork } from "@reown/appkit/networks"
+import { arbitrum, base, sepolia, AppKitNetwork } from "@reown/appkit/networks"
 
 export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID
 
@@ -8,7 +8,11 @@ if (!projectId) {
   throw new Error("Project ID is not defined")
 }
 
-export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [mainnet, arbitrum]
+export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [
+  arbitrum,
+  base,
+  sepolia,
+]
 
 export const wagmiAdapter = new WagmiAdapter({
   storage: createStorage({

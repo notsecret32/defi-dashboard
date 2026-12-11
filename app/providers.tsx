@@ -1,6 +1,7 @@
 "use client"
 
 import { config, networks, projectId, wagmiAdapter } from "@/config/wagmi"
+import { SessionProvider } from "@/providers/session-provider"
 import { createAppKit } from "@reown/appkit/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { useState } from "react"
@@ -34,7 +35,9 @@ export function Providers({ children, cookies }: Props) {
 
   return (
     <WagmiProvider config={config} initialState={initialState}>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <SessionProvider>{children}</SessionProvider>
+      </QueryClientProvider>
     </WagmiProvider>
   )
 }
