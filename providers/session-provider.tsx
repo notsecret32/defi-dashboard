@@ -4,20 +4,27 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react"
 import { base } from "viem/chains"
 import { useConnection } from "wagmi"
 
-import { AppSession, SessionCapabilities } from "@/types/session"
-import { ChainConfig, SupportedChainId } from "@/types/web3"
+import {
+  clearDemoCookie,
+  DEFAULT_DEMO_COOKIE_STATE,
+  DemoCookieState,
+  writeDemoCookie,
+} from "@/lib/demo-cookie"
 import {
   resolveCacheScope,
   resolveCapabilities,
   resolveChain,
   resolveSession,
 } from "@/lib/session"
+import { AppSession, SessionCapabilities } from "@/types/session"
+import { ChainConfig, SupportedChainId } from "@/types/web3"
 
 type SessionContextValue = {
   session: AppSession
@@ -31,24 +38,48 @@ type SessionContextValue = {
 
 const SessionContext = createContext<SessionContextValue | null>(null)
 
-export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const [isDemoMode, setIsDemoMode] = useState(false)
-  const [demoChainId, setDemoChainId] = useState<SupportedChainId>(base.id)
+type SessionProviderProps = {
+  children: React.ReactNode
+  initialDemo?: DemoCookieState
+}
 
+export function SessionProvider({
+  children,
+  initialDemo = DEFAULT_DEMO_COOKIE_STATE,
+}: SessionProviderProps) {
+  const [demo, setDemo] = useState(initialDemo)
   const { address, chainId, isConnected, status } = useConnection()
 
+  // Wallet wins: drop demo intent when a real connection appears so disconnect
+  // lands on "disconnected", not a revived demo session.
+  if (isConnected && demo.isDemoMode) {
+    setDemo({ ...demo, isDemoMode: false })
+  }
+
+  const { isDemoMode, demoChainId } = demo
+
   const enterDemo = useCallback((targetChain: SupportedChainId = base.id) => {
-    setDemoChainId(targetChain)
-    setIsDemoMode(true)
+    setDemo({ isDemoMode: true, demoChainId: targetChain })
+    writeDemoCookie(targetChain)
   }, [])
 
-  const setDemoChain = useCallback((targetChain: SupportedChainId) => {
-    setDemoChainId(targetChain)
-  }, [])
+  const setDemoChain = useCallback(
+    (targetChain: SupportedChainId) => {
+      setDemo((prev) => ({ ...prev, demoChainId: targetChain }))
+      if (isDemoMode) writeDemoCookie(targetChain)
+    },
+    [isDemoMode]
+  )
 
   const exitDemo = useCallback(() => {
-    setIsDemoMode(false)
+    setDemo((prev) => ({ ...prev, isDemoMode: false }))
+    clearDemoCookie()
   }, [])
+
+  // Cookie is an external store — clear it whenever a wallet is connected.
+  useEffect(() => {
+    if (isConnected) clearDemoCookie()
+  }, [isConnected])
 
   const value = useMemo<SessionContextValue>(() => {
     const session = resolveSession({

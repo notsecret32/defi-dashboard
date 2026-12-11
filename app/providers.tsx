@@ -1,6 +1,7 @@
 "use client"
 
 import { config, networks, projectId, wagmiAdapter } from "@/config/wagmi"
+import { parseDemoCookie } from "@/lib/demo-cookie"
 import { SessionProvider } from "@/providers/session-provider"
 import { createAppKit } from "@reown/appkit/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
@@ -32,11 +33,12 @@ createAppKit({
 export function Providers({ children, cookies }: Props) {
   const [queryClient] = useState<QueryClient>(() => new QueryClient())
   const initialState = cookieToInitialState(config, cookies)
+  const initialDemo = parseDemoCookie(cookies)
 
   return (
     <WagmiProvider config={config} initialState={initialState}>
       <QueryClientProvider client={queryClient}>
-        <SessionProvider>{children}</SessionProvider>
+        <SessionProvider initialDemo={initialDemo}>{children}</SessionProvider>
       </QueryClientProvider>
     </WagmiProvider>
   )
