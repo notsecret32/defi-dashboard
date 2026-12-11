@@ -1,11 +1,23 @@
 "use client"
 
-import { isSupportedChainId } from "@/lib/web3"
-import { AppSession, SessionCapabilities } from "@/types/session"
-import { CHAIN_CONFIG, ChainConfig, SupportedChainId } from "@/types/web3"
-import { useAppKitAccount, useAppKitNetwork } from "@reown/appkit/react"
-import { createContext, useContext, useMemo, useState } from "react"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react"
 import { base } from "viem/chains"
+import { useConnection } from "wagmi"
+
+import { AppSession, SessionCapabilities } from "@/types/session"
+import { ChainConfig, SupportedChainId } from "@/types/web3"
+import {
+  resolveCacheScope,
+  resolveCapabilities,
+  resolveChain,
+  resolveSession,
+} from "@/lib/session"
 
 type SessionContextValue = {
   session: AppSession
@@ -17,84 +29,60 @@ type SessionContextValue = {
   exitDemo: () => void
 }
 
-const DEMO_ADDRESS = "0x000000000000000000000000000000000000dEaD" as const
-
 const SessionContext = createContext<SessionContextValue | null>(null)
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const [demoEnabled, setDemoEnabled] = useState<boolean>(false)
+  const [isDemoMode, setIsDemoMode] = useState(false)
   const [demoChainId, setDemoChainId] = useState<SupportedChainId>(base.id)
 
-  const { chainId } = useAppKitNetwork()
-  const { address, isConnected } = useAppKitAccount()
+  const { address, chainId, isConnected, status } = useConnection()
 
-  const numericChainId = typeof chainId === "string" ? Number(chainId) : chainId
+  const enterDemo = useCallback((targetChain: SupportedChainId = base.id) => {
+    setDemoChainId(targetChain)
+    setIsDemoMode(true)
+  }, [])
+
+  const setDemoChain = useCallback((targetChain: SupportedChainId) => {
+    setDemoChainId(targetChain)
+  }, [])
+
+  const exitDemo = useCallback(() => {
+    setIsDemoMode(false)
+  }, [])
 
   const value = useMemo<SessionContextValue>(() => {
-    let session: AppSession
-
-    if (isConnected && address && address.startsWith("0x") && numericChainId) {
-      const typedAddress = address as `0x${string}`
-
-      if (!isSupportedChainId(numericChainId)) {
-        session = {
-          kind: "wallet",
-          tier: "unsupported",
-          address: typedAddress,
-          chainId: numericChainId,
-        }
-      } else {
-        const tier = CHAIN_CONFIG[numericChainId].tier
-        session = {
-          kind: "wallet",
-          tier,
-          address: typedAddress,
-          chainId: numericChainId,
-        }
-      }
-    } else if (demoEnabled) {
-      session = {
-        kind: "demo",
-        address: DEMO_ADDRESS,
-        chainId: demoChainId,
-      }
-    } else {
-      session = { kind: "disconnected" }
-    }
-
-    const chain =
-      session.kind === "demo" ||
-      (session.kind === "wallet" && session.tier !== "unsupported")
-        ? CHAIN_CONFIG[session.chainId]
-        : null
-
-    const capabilities: SessionCapabilities = {
-      canReadData: session.kind !== "disconnected" && chain !== null,
-      canSwap: chain !== null && chain.swapRouter !== null,
-      isSimulated: session.kind === "demo",
-      usesRealFunds: session.kind === "wallet" && session.tier === "mainnet",
-      needsNetworkSwitch:
-        session.kind === "wallet" && session.tier === "unsupported",
-    }
-
-    const cacheScope =
-      session.kind === "disconnected"
-        ? "disconnected"
-        : `${session.kind}:${session.chainId}:${session.address.toLowerCase()}`
+    const session = resolveSession({
+      address,
+      chainId,
+      isConnected,
+      status,
+      isDemoMode,
+      demoChainId,
+    })
+    const chain = resolveChain(session)
+    const capabilities = resolveCapabilities(session, chain)
+    const cacheScope = resolveCacheScope(session)
 
     return {
       session,
       chain,
       capabilities,
       cacheScope,
-      enterDemo: (targetChain = base.id) => {
-        setDemoChainId(targetChain)
-        setDemoEnabled(true)
-      },
-      setDemoChain: (targetChain) => setDemoChainId(targetChain),
-      exitDemo: () => setDemoEnabled(false),
+      enterDemo,
+      setDemoChain,
+      exitDemo,
     }
-  }, [address, demoChainId, demoEnabled, isConnected, numericChainId])
+  }, [
+    address,
+    chainId,
+    demoChainId,
+    enterDemo,
+    exitDemo,
+    isConnected,
+    isDemoMode,
+    setDemoChain,
+    status,
+  ])
 
   return (
     <SessionContext.Provider value={value}>{children}</SessionContext.Provider>

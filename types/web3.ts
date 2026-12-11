@@ -33,7 +33,7 @@ export const CHAIN_CONFIG: Record<SupportedChainId, ChainConfig> = {
     tier: "mainnet",
     explorerBaseUrl: "https://arbiscan.io",
     faucetUrl: null,
-    swapRouter: "0x1111111111111111111111111111111111111111",
+    swapRouter: null,
     tokens: [
       { symbol: "ETH", decimals: 18, address: null },
       {
@@ -49,7 +49,7 @@ export const CHAIN_CONFIG: Record<SupportedChainId, ChainConfig> = {
     tier: "mainnet",
     explorerBaseUrl: "https://basescan.org",
     faucetUrl: null,
-    swapRouter: "0x2222222222222222222222222222222222222222",
+    swapRouter: null,
     tokens: [
       { symbol: "ETH", decimals: 18, address: null },
       {
@@ -63,9 +63,10 @@ export const CHAIN_CONFIG: Record<SupportedChainId, ChainConfig> = {
     id: sepolia.id,
     name: "Sepolia",
     tier: "testnet",
-    explorerBaseUrl: "https://etherscan.io",
-    faucetUrl: "https://google.com",
-    swapRouter: "0x3333333333333333333333333333333333333333",
+    explorerBaseUrl: "https://sepolia.etherscan.io",
+    faucetUrl:
+      "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
+    swapRouter: null,
     tokens: [
       { symbol: "ETH", decimals: 18, address: null },
       {

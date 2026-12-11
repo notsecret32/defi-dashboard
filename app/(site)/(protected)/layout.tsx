@@ -1,9 +1,9 @@
-import { WalletRequired } from "@/features/wallet/components/wallet-required"
+import { RequireSession } from "@/features/wallet/components/require-session"
 
 export default function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <WalletRequired>{children}</WalletRequired>
+  return <RequireSession>{children}</RequireSession>
 }

@@ -1,19 +1,40 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import { useSession } from "@/providers/session-provider"
-import { useEffect } from "react"
 
 export function DemoButton() {
-  const { session, chain, capabilities, cacheScope } = useSession()
+  const { session, capabilities, enterDemo, exitDemo } = useSession()
 
-  useEffect(() => {
-    console.group("useSession()")
-    console.log("session:", session)
-    console.log("chain:", chain)
-    console.log("capabilities:", capabilities)
-    console.log("cacheScope:", cacheScope)
-    console.groupEnd()
-  }, [cacheScope, capabilities, chain, session])
+  if (session.kind === "wallet") {
+    return null
+  }
 
-  return <div>Demo</div>
+  if (session.kind === "connecting" || session.kind === "reconnecting") {
+    return null
+  }
+
+  if (capabilities.isDemo) {
+    return (
+      <Button
+        variant="outline"
+        size="sm"
+        className="relative z-10"
+        onClick={exitDemo}
+      >
+        Exit demo
+      </Button>
+    )
+  }
+
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="relative z-10"
+      onClick={() => enterDemo()}
+    >
+      Demo
+    </Button>
+  )
 }

@@ -29,9 +29,10 @@ export function Header() {
           <HeaderNavigation />
         </div>
 
-        <DemoButton />
-
-        <ConnectButton variant="outline" />
+        <div>
+          <DemoButton />
+          <ConnectButton variant="outline" />
+        </div>
       </Container>
     </header>
   )

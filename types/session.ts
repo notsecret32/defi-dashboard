@@ -2,16 +2,12 @@ import { SupportedChainId } from "@/types/web3"
 
 export type AppSession =
   | { kind: "disconnected" }
+  | { kind: "connecting" }
+  | { kind: "reconnecting" }
   | { kind: "demo"; address: `0x${string}`; chainId: SupportedChainId }
   | {
       kind: "wallet"
-      tier: "testnet"
-      address: `0x${string}`
-      chainId: SupportedChainId
-    }
-  | {
-      kind: "wallet"
-      tier: "mainnet"
+      tier: "testnet" | "mainnet"
       address: `0x${string}`
       chainId: SupportedChainId
     }
@@ -23,9 +19,9 @@ export type AppSession =
     }
 
 export type SessionCapabilities = {
-  canReadData: boolean
+  canRead: boolean
   canSwap: boolean
-  isSimulated: boolean
+  isDemo: boolean
   usesRealFunds: boolean
   needsNetworkSwitch: boolean
 }
