@@ -2,7 +2,16 @@
 
 import { User } from "lucide-react"
 
+import { formatAddress } from "@/lib/format"
+import { useSession } from "@/providers/session-provider"
+
 export function Profile() {
+  const { session, chain, capabilities } = useSession()
+  const address =
+    session.kind === "wallet" || session.kind === "demo"
+      ? session.address
+      : null
+
   return (
     <div className="flex items-center gap-4 sm:gap-6">
       <div
@@ -12,9 +21,15 @@ export function Profile() {
         <User className="size-10 text-muted-foreground sm:size-12" />
       </div>
 
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-        Wallet
-      </h2>
+      <div className="min-w-0">
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          {capabilities.isDemo ? "Demo wallet" : "Wallet"}
+        </h2>
+        <p className="mt-1 truncate text-sm text-muted-foreground sm:text-base">
+          {address ? formatAddress(address, 8, 6) : "Not connected"}
+          {chain ? ` · ${chain.name}` : ""}
+        </p>
+      </div>
     </div>
   )
 }

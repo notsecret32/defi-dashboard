@@ -10,21 +10,11 @@ type ActivityItem = {
   time: string
 }
 
-const DEMO_ITEMS: ActivityItem[] = [
-  {
-    pair: "TRON/RIPPLE",
-    kind: "SWAP",
-    detail: "100 TRX ≈ 250 XRP",
-    date: "18 Dec 2024",
-    time: "17:42",
-  },
-]
-
 type ActivityProps = {
   items?: ActivityItem[]
 }
 
-export function Activity({ items = DEMO_ITEMS }: ActivityProps) {
+export function Activity({ items = [] }: ActivityProps) {
   const isEmpty = items.length === 0
 
   return (
