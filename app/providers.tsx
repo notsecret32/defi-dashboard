@@ -2,6 +2,7 @@
 
 import { config, networks, projectId, wagmiAdapter } from "@/config/wagmi"
 import { parseDemoCookie } from "@/lib/demo-cookie"
+import { ToastProvider } from "@/components/toast-provider"
 import { SessionProvider } from "@/providers/session-provider"
 import { createAppKit } from "@reown/appkit/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
@@ -38,7 +39,9 @@ export function Providers({ children, cookies }: Props) {
   return (
     <WagmiProvider config={config} initialState={initialState}>
       <QueryClientProvider client={queryClient}>
-        <SessionProvider initialDemo={initialDemo}>{children}</SessionProvider>
+        <SessionProvider initialDemo={initialDemo}>
+          <ToastProvider>{children}</ToastProvider>
+        </SessionProvider>
       </QueryClientProvider>
     </WagmiProvider>
   )
