@@ -1,37 +1,27 @@
 "use client"
 
 import { Copy } from "lucide-react"
-import { formatUnits } from "viem"
 
 import { Panel } from "@/components/shared/panel"
 import { Skeleton } from "@/components/shared/skeleton"
 import { Button } from "@/components/ui/button"
-import { TokenBalance } from "@/features/portfolio/hooks/use-portfolio-balances"
-import { formatAddress, formatUSD } from "@/lib/format"
 import { useToast } from "@/components/toast-provider"
+import { formatAddress, formatUSD } from "@/lib/format"
 
 type PortfolioSummaryProps = {
+  total: number
   address?: string
   chainName?: string
-  rows: TokenBalance[]
-  priceOf: (token: TokenBalance["token"]) => number | null
   isPending: boolean
 }
 
 export function PortfolioSummary({
+  total,
   address,
   chainName,
-  rows,
-  priceOf,
   isPending,
 }: PortfolioSummaryProps) {
   const { push } = useToast()
-
-  const total = rows.reduce((sum, row) => {
-    const price = priceOf(row.token)
-    if (price == null) return sum
-    return sum + Number(formatUnits(row.balance, row.token.decimals)) * price
-  }, 0)
 
   const copyAddress = async () => {
     if (!address) return
@@ -43,7 +33,7 @@ export function PortfolioSummary({
     <Panel className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="text-sm text-muted-foreground">
-          Portfolio {chainName ? `· ${chainName}` : ""}
+          {chainName ? chainName : "Portfolio"}
         </p>
         {isPending ? (
           <Skeleton className="mt-2 h-10 w-40" />

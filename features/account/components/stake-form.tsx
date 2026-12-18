@@ -11,8 +11,12 @@ import { StakeDetails } from "@/features/account/components/stake-details"
 import { useStakeActions } from "@/features/staking/hooks/use-stake-actions"
 import { useStakingInfo } from "@/features/staking/hooks/use-staking-info"
 import { TokenIcon } from "@/components/shared/token-icon"
-import { formatAddress, formatPercent, formatTokenAmount } from "@/lib/format"
-import { parseTokenAmount } from "@/lib/math"
+import {
+  formatAddress,
+  formatPercent,
+  formatTokenAmount,
+  parseTokenAmount,
+} from "@/lib/format"
 import { useSession } from "@/providers/session-provider"
 
 const DECIMALS = 18
@@ -20,7 +24,7 @@ const DECIMALS = 18
 export function StakeForm() {
   const { chain, capabilities } = useSession()
   const info = useStakingInfo()
-  const actions = useStakeActions(info.deployment, chain)
+  const actions = useStakeActions()
   const [amount, setAmount] = useState("")
   const parsed = parseTokenAmount(amount, DECIMALS)
   const apy = Number(info.apyBps) / 100
@@ -35,7 +39,7 @@ export function StakeForm() {
     )
   }
 
-  if (info.isMissing || !info.deployment) {
+  if (!info.deployment) {
     return (
       <p className="text-sm text-muted-foreground">
         The test pool is not deployed yet. Deploy{" "}
@@ -98,10 +102,7 @@ export function StakeForm() {
           type="button"
           size="lg"
           disabled={!capabilities.canSwap || parsed == null || parsed === 0n}
-          loading={
-            actions.isPending &&
-            (actions.action === "approve" || actions.action === "stake")
-          }
+          loading={actions.pending}
           className="h-16 text-base font-semibold tracking-wider uppercase"
           onClick={() => {
             if (!parsed) return
@@ -125,7 +126,7 @@ export function StakeForm() {
             parsed === 0n ||
             parsed > info.staked
           }
-          loading={actions.isPending && actions.action === "unstake"}
+          loading={actions.pending}
           className="h-16 text-base font-semibold tracking-wider uppercase"
           onClick={() => {
             if (parsed) void actions.unstake(parsed)
@@ -140,7 +141,7 @@ export function StakeForm() {
         size="lg"
         variant="outline"
         disabled={!capabilities.canSwap || info.reward === 0n}
-        loading={actions.isPending && actions.action === "claim"}
+        loading={actions.pending}
         className="h-14 text-sm font-semibold tracking-wider uppercase"
         onClick={() => void actions.claim()}
       >

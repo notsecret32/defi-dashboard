@@ -1,33 +1,20 @@
 "use client"
 
 import { Copy, Wallet } from "lucide-react"
-import { formatUnits } from "viem"
 
 import { useToast } from "@/components/toast-provider"
 import { Panel } from "@/components/shared/panel"
 import { Button } from "@/components/ui/button"
-import { usePortfolioBalances } from "@/features/portfolio/hooks/use-portfolio-balances"
-import { useTokenPrices } from "@/features/portfolio/hooks/use-token-prices"
 import { formatAddress, formatUSD } from "@/lib/format"
-import { useSession } from "@/providers/session-provider"
 
-export function BalanceCard() {
+type BalanceCardProps = {
+  total: number
+  address?: string
+  isPending: boolean
+}
+
+export function BalanceCard({ total, address, isPending }: BalanceCardProps) {
   const { push } = useToast()
-  const { session } = useSession()
-  const { account, balances, isPending } = usePortfolioBalances()
-  const tokens = balances.map((row) => row.token)
-  const { priceOf } = useTokenPrices(account?.chainId, tokens)
-
-  const total = balances.reduce((sum, row) => {
-    const price = priceOf(row.token)
-    if (price == null) return sum
-    return sum + Number(formatUnits(row.balance, row.token.decimals)) * price
-  }, 0)
-
-  const address =
-    session.kind === "wallet" || session.kind === "demo"
-      ? session.address
-      : undefined
 
   const copyAddress = async () => {
     if (!address) return

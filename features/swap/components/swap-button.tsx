@@ -1,24 +1,15 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { useQueryClient } from "@tanstack/react-query"
-import {
-  useSendTransaction,
-  useWaitForTransactionReceipt,
-  useWriteContract,
-} from "wagmi"
+import { useSendTransaction, useWriteContract } from "wagmi"
 
+import { Button } from "@/components/ui/button"
 import { erc20Abi } from "@/contracts/abi/erc20"
 import { AppToken } from "@/contracts/tokens"
 import { SwapQuote } from "@/features/swap/services/lifi"
 import { useTokenAllowance } from "@/features/swap/hooks/use-token-allowance"
-import { Button } from "@/components/ui/button"
-import { useToast } from "@/components/toast-provider"
-import { getTxErrorMessage } from "@/lib/tx-error"
-import { ChainConfig } from "@/types/web3"
+import { useTrackedTx } from "@/features/wallet/hooks/use-tracked-tx"
 
 type SwapButtonProps = {
-  chain: ChainConfig | null
   owner?: `0x${string}`
   from?: AppToken
   amount: bigint | null
@@ -26,10 +17,10 @@ type SwapButtonProps = {
   isQuoteLoading: boolean
   canSign: boolean
   isDemo: boolean
+  chainId?: number
 }
 
 export function SwapButton({
-  chain,
   owner,
   from,
   amount,
@@ -37,110 +28,48 @@ export function SwapButton({
   isQuoteLoading,
   canSign,
   isDemo,
+  chainId,
 }: SwapButtonProps) {
-  const { push } = useToast()
-  const queryClient = useQueryClient()
-  const { mutateAsync: writeContract, isPending: isApproving } =
-    useWriteContract()
-  const { mutateAsync: sendTransaction, isPending: isSending } =
-    useSendTransaction()
-  const [hash, setHash] = useState<`0x${string}`>()
-  const [label, setLabel] = useState<"Approval" | "Swap">("Swap")
-  const submitted = useRef<string | null>(null)
-  const confirmed = useRef<string | null>(null)
-  const receipt = useWaitForTransactionReceipt({ hash })
-
+  const { send, pending } = useTrackedTx()
+  const { mutateAsync: writeContract } = useWriteContract()
+  const { mutateAsync: sendTransaction } = useSendTransaction()
   const allowance = useTokenAllowance({
     token: from?.address,
     owner,
     spender: quote?.approvalAddress,
-    chainId: chain?.id,
+    chainId,
   })
 
   const needsApproval =
-    from?.address != null &&
+    Boolean(from?.address) &&
     amount != null &&
     amount > 0n &&
     allowance.allowance < amount
 
-  useEffect(() => {
-    if (!hash || submitted.current === hash) return
-    submitted.current = hash
-    push({
-      title: "Transaction in the network",
-      description: `${label} was sent. Waiting for the block.`,
-      href: chain ? `${chain.explorerBaseUrl}/tx/${hash}` : undefined,
-    })
-  }, [chain, hash, label, push])
+  const onClick = () => {
+    if (!from || !quote || !chainId || amount == null) return
 
-  useEffect(() => {
-    if (!hash || !receipt.isSuccess || confirmed.current === hash) return
-    confirmed.current = hash
-    push({
-      title: `${label} confirmed`,
-      href: chain ? `${chain.explorerBaseUrl}/tx/${hash}` : undefined,
-      tone: "success",
-    })
-    void queryClient.invalidateQueries()
-  }, [chain, hash, label, push, queryClient, receipt.isSuccess])
-
-  useEffect(() => {
-    if (!hash || !receipt.isError || confirmed.current === `error:${hash}`)
-      return
-    confirmed.current = `error:${hash}`
-    push({
-      title: "Transaction failed",
-      description: getTxErrorMessage(receipt.error),
-      tone: "error",
-    })
-  }, [hash, push, receipt.error, receipt.isError])
-
-  const run = async (action: "approve" | "swap") => {
-    if (!chain || !from || !owner || !quote || amount == null) return
-
-    push({
-      title: "Waiting for signature",
-      description:
-        action === "approve"
-          ? "Approve the router, then you can swap."
-          : "Confirm the swap in your wallet.",
-    })
-
-    try {
-      const next =
-        action === "approve"
-          ? await writeContract({
-              address: from.address as `0x${string}`,
-              abi: erc20Abi,
-              functionName: "approve",
-              args: [quote.approvalAddress as `0x${string}`, amount],
-              chainId: chain.id,
-            })
-          : await sendTransaction({
-              to: quote.transactionRequest.to,
-              data: quote.transactionRequest.data,
-              value: quote.transactionRequest.value,
-              chainId: chain.id,
-            })
-
-      setLabel(action === "approve" ? "Approval" : "Swap")
-      setHash(next)
-    } catch (error) {
-      push({
-        title: action === "approve" ? "Approval failed" : "Swap failed",
-        description: getTxErrorMessage(error),
-        tone: "error",
-      })
+    if (needsApproval && from.address && quote.approvalAddress) {
+      return send("Approve the router, then you can swap.", () =>
+        writeContract({
+          address: from.address!,
+          abi: erc20Abi,
+          functionName: "approve",
+          args: [quote.approvalAddress!, amount],
+          chainId,
+        })
+      )
     }
-  }
 
-  const disabled =
-    !canSign ||
-    isQuoteLoading ||
-    !quote ||
-    isApproving ||
-    isSending ||
-    allowance.isPending
+    return send("Confirm the swap in your wallet.", () =>
+      sendTransaction({
+        to: quote.transactionRequest.to,
+        data: quote.transactionRequest.data,
+        value: quote.transactionRequest.value,
+        chainId,
+      })
+    )
+  }
 
   let text = "Swap"
   if (isDemo) text = "Connect wallet to swap"
@@ -148,18 +77,25 @@ export function SwapButton({
   else if (amount == null || amount === 0n) text = "Enter an amount"
   else if (isQuoteLoading) text = "Finding route"
   else if (!quote) text = "No route"
-  else if (needsApproval) text = "1. Approve"
-  else if (from?.address) text = "2. Swap"
+  else if (needsApproval) text = "Approve"
   else text = "Swap"
+
+  const blocked =
+    !canSign ||
+    isQuoteLoading ||
+    !quote ||
+    allowance.isPending ||
+    amount == null ||
+    amount === 0n
 
   return (
     <Button
       type="button"
       size="lg"
-      loading={isApproving || isSending}
-      disabled={disabled || amount == null || amount === 0n}
+      loading={pending}
+      disabled={blocked}
       className="h-16 w-full text-base font-semibold tracking-wider uppercase"
-      onClick={() => run(needsApproval ? "approve" : "swap")}
+      onClick={onClick}
     >
       {text}
     </Button>

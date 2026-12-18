@@ -1,14 +1,16 @@
 "use client"
 
-import { formatUnits } from "viem"
-
 import { EmptyState } from "@/components/shared/empty-state"
 import { Panel } from "@/components/shared/panel"
 import { Skeleton } from "@/components/shared/skeleton"
 import { TokenIcon } from "@/components/shared/token-icon"
 import { TokenBalance } from "@/features/portfolio/hooks/use-portfolio-balances"
-import { formatPercent, formatTokenAmount, formatUSD } from "@/lib/format"
-import { percentOf } from "@/lib/math"
+import {
+  formatPercent,
+  formatTokenAmount,
+  formatUSD,
+  tokenUsd,
+} from "@/lib/format"
 
 type AssetsTableProps = {
   rows: TokenBalance[]
@@ -28,15 +30,11 @@ export function AssetsTable({ rows, priceOf, isPending }: AssetsTableProps) {
     )
   }
 
-  const valued = rows.map((row) => {
-    const price = priceOf(row.token)
-    const amount = Number(formatUnits(row.balance, row.token.decimals))
-    const usd = price == null ? null : amount * price
-    return { ...row, price, usd }
-  })
-
-  const total = valued.reduce((sum, row) => sum + (row.usd ?? 0), 0)
-  const visible = valued.filter((row) => row.balance > 0n)
+  const visible = rows.filter((row) => row.balance > 0n)
+  let total = 0
+  for (const row of visible) {
+    total += tokenUsd(row.balance, row.token.decimals, priceOf(row.token)) ?? 0
+  }
 
   if (visible.length === 0) {
     return (
@@ -61,41 +59,47 @@ export function AssetsTable({ rows, priceOf, isPending }: AssetsTableProps) {
             </tr>
           </thead>
           <tbody>
-            {visible.map((row) => (
-              <tr
-                key={row.token.symbol}
-                className="border-b border-border last:border-b-0"
-              >
-                <td className="px-4 py-3">
-                  <div className="flex items-center gap-3">
-                    <TokenIcon
-                      symbol={row.token.symbol}
-                      color={row.token.color}
-                    />
-                    <div>
-                      <p className="font-medium text-foreground">
-                        {row.token.symbol}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {row.token.name}
-                      </p>
+            {visible.map((row) => {
+              const price = priceOf(row.token)
+              const usd = tokenUsd(row.balance, row.token.decimals, price)
+              const share = total > 0 && usd != null ? (usd / total) * 100 : 0
+
+              return (
+                <tr
+                  key={row.token.symbol}
+                  className="border-b border-border last:border-b-0"
+                >
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-3">
+                      <TokenIcon
+                        symbol={row.token.symbol}
+                        color={row.token.color}
+                      />
+                      <div>
+                        <p className="font-medium text-foreground">
+                          {row.token.symbol}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {row.token.name}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </td>
-                <td className="px-4 py-3 text-foreground tabular-nums">
-                  {formatTokenAmount(row.balance, row.token.decimals)}
-                </td>
-                <td className="px-4 py-3 text-foreground tabular-nums">
-                  {formatUSD(row.price)}
-                </td>
-                <td className="px-4 py-3 text-foreground tabular-nums">
-                  {formatUSD(row.usd)}
-                </td>
-                <td className="px-4 py-3 text-right text-foreground tabular-nums">
-                  {formatPercent(percentOf(row.usd ?? 0, total))}
-                </td>
-              </tr>
-            ))}
+                  </td>
+                  <td className="px-4 py-3 text-foreground tabular-nums">
+                    {formatTokenAmount(row.balance, row.token.decimals)}
+                  </td>
+                  <td className="px-4 py-3 text-foreground tabular-nums">
+                    {formatUSD(price)}
+                  </td>
+                  <td className="px-4 py-3 text-foreground tabular-nums">
+                    {formatUSD(usd)}
+                  </td>
+                  <td className="px-4 py-3 text-right text-foreground tabular-nums">
+                    {formatPercent(share)}
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>

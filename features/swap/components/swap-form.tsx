@@ -6,7 +6,7 @@ import { ArrowDownUp } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"
-import { getTokens } from "@/contracts/tokens"
+import { AppToken, getTokens } from "@/contracts/tokens"
 import { usePortfolioBalances } from "@/features/portfolio/hooks/use-portfolio-balances"
 import { useTokenPrices } from "@/features/portfolio/hooks/use-token-prices"
 import { SwapButton } from "@/features/swap/components/swap-button"
@@ -18,44 +18,35 @@ import {
 } from "@/features/swap/components/token-input"
 import { useSwapQuote } from "@/features/swap/hooks/use-swap-quote"
 import { useActiveAddress } from "@/features/wallet/hooks/use-active-address"
-import { formatTokenAmount, formatUSD } from "@/lib/format"
-import { parseTokenAmount, priceImpactPercent } from "@/lib/math"
+import { formatTokenAmount, formatUSD, parseTokenAmount } from "@/lib/format"
 import { useSession } from "@/providers/session-provider"
 
 export function SwapForm() {
+  const account = useActiveAddress()
+  return <SwapFields key={account?.chainId ?? "disconnected"} />
+}
+
+function SwapFields() {
   const { chain, capabilities } = useSession()
   const account = useActiveAddress()
-  const tokens = getTokens(account?.chainId)
+  const tokens = getTokens(account?.chainId).filter(
+    (token) => token.symbol !== "DTT"
+  )
   const { balances } = usePortfolioBalances()
-  const { priceOf } = useTokenPrices(account?.chainId, tokens.slice())
+  const { priceOf } = useTokenPrices(account?.chainId, tokens)
 
-  const [sendSymbol, setSendSymbol] = useState("USDC")
-  const [receiveSymbol, setReceiveSymbol] = useState("ETH")
+  const [sendSymbol, setSendSymbol] = useState<string>(
+    tokens[1]?.symbol ?? "ETH"
+  )
+  const [receiveSymbol, setReceiveSymbol] = useState<string>(
+    tokens[0]?.symbol ?? "ETH"
+  )
   const [sendAmount, setSendAmount] = useState("")
   const [slippage, setSlippage] = useState("0.5")
-  const [seenChainId, setSeenChainId] = useState(account?.chainId)
-
-  if (seenChainId !== account?.chainId) {
-    const list = getTokens(account?.chainId)
-    setSeenChainId(account?.chainId)
-    setSendSymbol(
-      list.find((token) => token.symbol === "USDC")?.symbol ??
-        list[0]?.symbol ??
-        "ETH"
-    )
-    setReceiveSymbol(
-      list.find((token) => token.symbol === "ETH")?.symbol ??
-        list[1]?.symbol ??
-        "ETH"
-    )
-    setSendAmount("")
-  }
 
   const send = tokens.find((token) => token.symbol === sendSymbol) ?? tokens[0]
   const receive =
-    tokens.find((token) => token.symbol === receiveSymbol) ??
-    tokens[1] ??
-    tokens[0]
+    tokens.find((token) => token.symbol === receiveSymbol) ?? tokens[0]
 
   const quote = useSwapQuote({
     chainId: account?.chainId,
@@ -66,76 +57,7 @@ export function SwapForm() {
     slippagePercent: slippage,
   })
 
-  const parsed = send ? parseTokenAmount(sendAmount, send.decimals) : null
-  const receiveAmount =
-    quote.data && receive
-      ? formatTokenAmount(quote.data.toAmount, receive.decimals)
-      : ""
-
-  const options: TokenOption[] = tokens.map((token) => {
-    const balance = balances.find((row) => row.token.symbol === token.symbol)
-    return {
-      symbol: token.symbol,
-      name: token.name,
-      iconBg: token.color,
-      balance: balance
-        ? formatTokenAmount(balance.balance, token.decimals)
-        : "0",
-    }
-  })
-
-  const toOption = (symbol: string): TokenOption =>
-    options.find((option) => option.symbol === symbol) ?? options[0]
-
-  const flipTokens = () => {
-    setSendSymbol(receiveSymbol)
-    setReceiveSymbol(sendSymbol)
-    setSendAmount("")
-  }
-
-  const sendUsd = usdValue(sendAmount, send ? priceOf(send) : null)
-  const receiveUsd = quote.data ? formatUSD(quote.data.toAmountUsd) : "$0.00"
-  const impact = quote.data
-    ? priceImpactPercent(quote.data.fromAmountUsd, quote.data.toAmountUsd)
-    : null
-
-  const detailRows = [
-    {
-      label: "Price",
-      value:
-        quote.data && send && receive && parsed && parsed > 0n
-          ? `1 ${send.symbol} = ${rate(quote.data.toAmount, receive.decimals, parsed, send.decimals)} ${receive.symbol}`
-          : "—",
-    },
-    { label: "Slippage Tolerance", value: `${slippage || "0"}%` },
-    {
-      label: "Minimum received",
-      value:
-        quote.data && receive
-          ? `${formatTokenAmount(quote.data.toAmountMin, receive.decimals)} ${receive.symbol}`
-          : "—",
-    },
-    {
-      label: "Price Impact",
-      value: impact == null ? "—" : `${impact.toFixed(2)}%`,
-      valueClassName:
-        impact != null && impact > 1
-          ? "text-right tabular-nums text-chart-4"
-          : "text-right tabular-nums text-chart-3",
-    },
-    {
-      label: "Route",
-      value: quote.isFetching
-        ? "Searching…"
-        : quote.isError
-          ? "No route"
-          : quote.data
-            ? "LI.FI"
-            : "—",
-    },
-  ]
-
-  if (!send || !receive || options.length === 0) {
+  if (!send || !receive) {
     return (
       <p className="text-sm text-muted-foreground">
         No tokens on this network.
@@ -143,15 +65,35 @@ export function SwapForm() {
     )
   }
 
+  const parsed = parseTokenAmount(sendAmount, send.decimals)
+  const receiveAmount = quote.data
+    ? formatTokenAmount(quote.data.toAmount, receive.decimals)
+    : ""
+  const options = tokens.map((token) => toOption(token, balances))
+
+  let impact = "—"
+  if (quote.data && quote.data.fromAmountUsd > 0) {
+    const pct =
+      ((quote.data.fromAmountUsd - quote.data.toAmountUsd) /
+        quote.data.fromAmountUsd) *
+      100
+    impact = `${pct.toFixed(2)}%`
+  }
+
+  let route = "—"
+  if (quote.isFetching) route = "Searching…"
+  else if (quote.isError) route = "No route"
+  else if (quote.data) route = "LI.FI"
+
   return (
     <FieldGroup className="gap-4">
       <div className="relative flex flex-col">
         <TokenInput
           label="You Get"
-          token={toOption(receive.symbol)}
+          token={optionBySymbol(options, receive.symbol)}
           tokens={options}
           amount={receiveAmount}
-          usdValue={receiveUsd}
+          usdValue={quote.data ? formatUSD(quote.data.toAmountUsd) : "$0.00"}
           readOnly
           onAmountChange={() => undefined}
           onTokenChange={(symbol) => {
@@ -165,7 +107,11 @@ export function SwapForm() {
             type="button"
             variant="secondary"
             size="icon-lg"
-            onClick={flipTokens}
+            onClick={() => {
+              setSendSymbol(receive.symbol)
+              setReceiveSymbol(send.symbol)
+              setSendAmount("")
+            }}
             className="size-12 rounded-full border-0 bg-card bg-clip-border text-foreground shadow-none ring-4 ring-background hover:bg-card hover:brightness-125"
             aria-label="Flip tokens"
             icon={<ArrowDownUp className="size-5" aria-hidden />}
@@ -174,10 +120,10 @@ export function SwapForm() {
 
         <TokenInput
           label="You Send"
-          token={toOption(send.symbol)}
+          token={optionBySymbol(options, send.symbol)}
           tokens={options}
           amount={sendAmount}
-          usdValue={sendUsd}
+          usdValue={usdLabel(sendAmount, priceOf(send))}
           onAmountChange={setSendAmount}
           onTokenChange={(symbol) => {
             if (symbol === receive.symbol) setReceiveSymbol(send.symbol)
@@ -197,7 +143,6 @@ export function SwapForm() {
       ) : null}
 
       <SwapButton
-        chain={chain}
         owner={account?.address}
         from={send}
         amount={parsed}
@@ -205,14 +150,55 @@ export function SwapForm() {
         isQuoteLoading={quote.isFetching || quote.isDebouncing}
         canSign={capabilities.canSwap}
         isDemo={capabilities.isDemo}
+        chainId={chain?.id}
       />
 
-      <SwapDetails rows={detailRows} />
+      <SwapDetails
+        rows={[
+          {
+            label: "Price",
+            value:
+              quote.data && parsed && parsed > 0n
+                ? `1 ${send.symbol} = ${rate(quote.data.toAmount, receive.decimals, parsed, send.decimals)} ${receive.symbol}`
+                : "—",
+          },
+          { label: "Slippage Tolerance", value: `${slippage || "0"}%` },
+          {
+            label: "Minimum received",
+            value: quote.data
+              ? `${formatTokenAmount(quote.data.toAmountMin, receive.decimals)} ${receive.symbol}`
+              : "—",
+          },
+          {
+            label: "Price Impact",
+            value: impact,
+            valueClassName: "text-right tabular-nums text-chart-3",
+          },
+          { label: "Route", value: route },
+        ]}
+      />
     </FieldGroup>
   )
 }
 
-function usdValue(amount: string, price: number | null) {
+function toOption(
+  token: AppToken,
+  balances: { token: AppToken; balance: bigint }[]
+): TokenOption {
+  const row = balances.find((item) => item.token.symbol === token.symbol)
+  return {
+    symbol: token.symbol,
+    name: token.name,
+    iconBg: token.color,
+    balance: row ? formatTokenAmount(row.balance, token.decimals) : "0",
+  }
+}
+
+function optionBySymbol(options: TokenOption[], symbol: string) {
+  return options.find((option) => option.symbol === symbol) ?? options[0]
+}
+
+function usdLabel(amount: string, price: number | null) {
   const numeric = Number(amount)
   if (!amount || !Number.isFinite(numeric) || price == null) return "$0.00"
   return formatUSD(numeric * price)
@@ -224,8 +210,8 @@ function rate(
   fromAmount: bigint,
   fromDecimals: number
 ) {
-  const to = Number(formatUnits(toAmount, toDecimals))
   const from = Number(formatUnits(fromAmount, fromDecimals))
   if (from === 0) return "0"
+  const to = Number(formatUnits(toAmount, toDecimals))
   return (to / from).toLocaleString("en-US", { maximumFractionDigits: 6 })
 }

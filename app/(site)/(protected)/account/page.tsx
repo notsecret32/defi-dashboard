@@ -13,11 +13,22 @@ import { LogoutButton } from "@/features/wallet/components/logout-button"
 import { Section } from "@/components/shared/section"
 import { Container } from "@/components/shared/container"
 import { PageHeading } from "@/components/shared/page-heading"
+import { tokenUsd } from "@/lib/format"
+import { useSession } from "@/providers/session-provider"
 
 export default function AccountPage() {
+  const { chain } = useSession()
   const { account, balances, isPending } = usePortfolioBalances()
-  const tokens = balances.map((row) => row.token)
-  const { priceOf } = useTokenPrices(account?.chainId, tokens)
+  const { priceOf } = useTokenPrices(
+    account?.chainId,
+    balances.map((row) => row.token)
+  )
+
+  let total = 0
+  for (const row of balances) {
+    const usd = tokenUsd(row.balance, row.token.decimals, priceOf(row.token))
+    if (usd != null) total += usd
+  }
 
   return (
     <Section space="sm">
@@ -28,17 +39,20 @@ export default function AccountPage() {
         />
         <div className="grid gap-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-10">
           <aside className="flex flex-col gap-3 lg:sticky lg:top-28 lg:self-start">
-            <BalanceCard />
+            <BalanceCard
+              total={total}
+              address={account?.address}
+              isPending={isPending}
+            />
             <LogoutButton />
           </aside>
 
           <div className="flex min-w-0 flex-col gap-8">
             <Profile />
             <PortfolioSummary
+              total={total}
               address={account?.address}
-              chainName={undefined}
-              rows={balances}
-              priceOf={priceOf}
+              chainName={chain?.name}
               isPending={isPending}
             />
             <PortfolioChart

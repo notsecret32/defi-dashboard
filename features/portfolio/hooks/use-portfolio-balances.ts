@@ -14,22 +14,8 @@ export type TokenBalance = {
 
 export function usePortfolioBalances() {
   const account = useActiveAddress()
-  const staking = getStaking(account?.chainId)
-  const tokens = [
-    ...getTokens(account?.chainId),
-    ...(staking
-      ? [
-          {
-            symbol: "DTT",
-            name: "Dashboard Test Token",
-            decimals: 18,
-            address: staking.token,
-            color: "#ffd029",
-          } satisfies AppToken,
-        ]
-      : []),
-  ]
-  const erc20 = tokens.filter((token) => token.address !== null)
+  const tokens = tokensForChain(account?.chainId)
+  const erc20 = tokens.filter((token) => token.address)
 
   const native = useBalance({
     address: account?.address,
@@ -39,7 +25,7 @@ export function usePortfolioBalances() {
 
   const contracts = useReadContracts({
     contracts: erc20.map((token) => ({
-      address: token.address as `0x${string}`,
+      address: token.address!,
       abi: erc20Abi,
       functionName: "balanceOf" as const,
       args: [account?.address ?? "0x0000000000000000000000000000000000000000"],
@@ -48,16 +34,22 @@ export function usePortfolioBalances() {
     query: { enabled: account !== null && erc20.length > 0 },
   })
 
-  const balances: TokenBalance[] = tokens.map((token) => {
-    if (token.address === null) {
-      return { token, balance: native.data?.value ?? 0n }
+  const balances: TokenBalance[] = []
+  let erc20Index = 0
+
+  for (const token of tokens) {
+    if (!token.address) {
+      balances.push({ token, balance: native.data?.value ?? 0n })
+      continue
     }
 
-    const index = erc20.findIndex((item) => item.symbol === token.symbol)
-    const row = contracts.data?.[index]
-    const balance = row?.status === "success" ? row.result : 0n
-    return { token, balance }
-  })
+    const row = contracts.data?.[erc20Index]
+    erc20Index += 1
+    balances.push({
+      token,
+      balance: row?.status === "success" ? row.result : 0n,
+    })
+  }
 
   return {
     account,
@@ -65,4 +57,19 @@ export function usePortfolioBalances() {
     isPending: account !== null && (native.isPending || contracts.isPending),
     isError: native.isError || contracts.isError,
   }
+}
+
+function tokensForChain(chainId: number | undefined): AppToken[] {
+  const tokens = [...getTokens(chainId)]
+  const staking = getStaking(chainId)
+  if (!staking) return tokens
+
+  tokens.push({
+    symbol: "DTT",
+    name: "Dashboard Test Token",
+    decimals: 18,
+    address: staking.token,
+    color: "#ffd029",
+  })
+  return tokens
 }

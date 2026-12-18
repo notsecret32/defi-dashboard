@@ -1,4 +1,4 @@
-import { formatUnits } from "viem"
+import { formatUnits, parseUnits } from "viem"
 
 /** Shorten a wallet address for UI: `0xd8dA…6045`. */
 export function formatAddress(
@@ -36,4 +36,27 @@ export function formatPercent(value: number | null | undefined): string {
   if (value == null || !Number.isFinite(value)) return "—"
   const digits = Math.abs(value) >= 10 ? 1 : 2
   return `${value.toFixed(digits)}%`
+}
+
+export function parseTokenAmount(
+  value: string,
+  decimals: number
+): bigint | null {
+  const trimmed = value.trim()
+  if (!/^\d+(\.\d+)?$/.test(trimmed)) return null
+
+  try {
+    return parseUnits(trimmed, decimals)
+  } catch {
+    return null
+  }
+}
+
+export function tokenUsd(
+  balance: bigint,
+  decimals: number,
+  price: number | null
+): number | null {
+  if (price == null) return null
+  return Number(formatUnits(balance, decimals)) * price
 }

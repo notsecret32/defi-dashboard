@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { AppToken } from "@/contracts/tokens"
 import { fetchSwapQuote } from "@/features/swap/services/lifi"
-import { parseTokenAmount } from "@/lib/math"
+import { parseTokenAmount } from "@/lib/format"
 
 type UseSwapQuoteInput = {
   chainId?: number
@@ -26,20 +26,19 @@ export function useSwapQuote({
 }: UseSwapQuoteInput) {
   const debouncedAmount = useDebounced(amount, 500)
   const parsed = from ? parseTokenAmount(debouncedAmount, from.decimals) : null
-  const liveParsed = from ? parseTokenAmount(amount, from.decimals) : null
   const slippage = Number(slippagePercent) / 100
-  const sameToken = from?.symbol === to?.symbol
-  const ready =
-    chainId !== undefined &&
-    from !== undefined &&
-    to !== undefined &&
-    address !== undefined &&
-    parsed !== null &&
-    parsed > 0n &&
-    !sameToken &&
-    Number.isFinite(slippage) &&
-    slippage > 0 &&
-    slippage <= 0.5
+  const sameToken = from != null && from.symbol === to?.symbol
+  const ready = Boolean(
+    chainId &&
+      from &&
+      to &&
+      address &&
+      parsed &&
+      parsed > 0n &&
+      !sameToken &&
+      slippage > 0 &&
+      slippage <= 0.5
+  )
 
   const query = useQuery({
     queryKey: [
@@ -53,11 +52,11 @@ export function useSwapQuote({
     ],
     queryFn: () =>
       fetchSwapQuote({
-        chainId: chainId as number,
+        chainId: chainId!,
         fromToken: from?.address ?? null,
         toToken: to?.address ?? null,
-        fromAmount: parsed as bigint,
-        fromAddress: address as `0x${string}`,
+        fromAmount: parsed!,
+        fromAddress: address!,
         slippage,
       }),
     enabled: ready,
@@ -67,8 +66,7 @@ export function useSwapQuote({
 
   return {
     ...query,
-    isDebouncing:
-      amount !== debouncedAmount && liveParsed != null && liveParsed > 0n,
+    isDebouncing: amount !== debouncedAmount && amount !== "" && amount !== "0",
   }
 }
 

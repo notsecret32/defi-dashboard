@@ -3,72 +3,58 @@ import { arbitrum, base, sepolia } from "viem/chains"
 import { AppToken } from "@/contracts/tokens"
 import { SupportedChainId } from "@/types/web3"
 
-const LLAMA_CHAIN: Record<SupportedChainId, string> = {
+const CHAIN_SLUG: Record<SupportedChainId, string> = {
   [arbitrum.id]: "arbitrum",
   [base.id]: "base",
   [sepolia.id]: "sepolia",
 }
 
-const NATIVE_PRICE_ID = "coingecko:ethereum"
-
-export function llamaCoinId(
-  chainId: SupportedChainId,
-  token: AppToken
-): string {
-  if (token.address === null) return NATIVE_PRICE_ID
-  return `${LLAMA_CHAIN[chainId]}:${token.address}`
+export function llamaCoinId(chainId: SupportedChainId, token: AppToken) {
+  if (!token.address) return "coingecko:ethereum"
+  return `${CHAIN_SLUG[chainId]}:${token.address}`
 }
 
-type PriceResponse = {
-  coins?: Record<string, { price?: number }>
-}
+type CoinPrice = { price?: number }
+type PricePoint = { timestamp: number; price: number }
 
-type ChartResponse = {
-  coins?: Record<string, { prices?: { timestamp: number; price: number }[] }>
-}
+export type { PricePoint }
 
-async function readJson<T>(url: string): Promise<T> {
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`DefiLlama request failed (${response.status})`)
+export async function fetchTokenPrices(coinIds: string[]) {
+  if (coinIds.length === 0) return {}
+
+  const response = await fetch(
+    `https://coins.llama.fi/prices/current/${coinIds.join(",")}`
+  )
+  if (!response.ok) throw new Error("Could not load token prices")
+
+  const body = (await response.json()) as {
+    coins?: Record<string, CoinPrice>
   }
-  return (await response.json()) as T
-}
-
-function indexPrices(coins: PriceResponse["coins"]): Record<string, number> {
   const prices: Record<string, number> = {}
-  for (const [id, coin] of Object.entries(coins ?? {})) {
+
+  for (const [id, coin] of Object.entries(body.coins ?? {})) {
     if (typeof coin.price === "number") prices[id.toLowerCase()] = coin.price
   }
+
   return prices
 }
 
-export async function fetchTokenPrices(
-  coinIds: string[]
-): Promise<Record<string, number>> {
+export async function fetchPriceHistory(coinIds: string[], spanDays: 7 | 30) {
   if (coinIds.length === 0) return {}
-  const unique = [...new Set(coinIds)]
-  const body = await readJson<PriceResponse>(
-    `https://coins.llama.fi/prices/current/${unique.join(",")}`
+
+  const response = await fetch(
+    `https://coins.llama.fi/chart/${coinIds.join(",")}?period=1d&span=${spanDays}`
   )
-  return indexPrices(body.coins)
-}
+  if (!response.ok) throw new Error("Could not load price history")
 
-export type PricePoint = { timestamp: number; price: number }
-
-export async function fetchPriceHistory(
-  coinIds: string[],
-  spanDays: 7 | 30
-): Promise<Record<string, PricePoint[]>> {
-  if (coinIds.length === 0) return {}
-  const unique = [...new Set(coinIds)]
-  const body = await readJson<ChartResponse>(
-    `https://coins.llama.fi/chart/${unique.join(",")}?period=1d&span=${spanDays}`
-  )
-
+  const body = (await response.json()) as {
+    coins?: Record<string, { prices?: PricePoint[] }>
+  }
   const history: Record<string, PricePoint[]> = {}
+
   for (const [id, coin] of Object.entries(body.coins ?? {})) {
     history[id.toLowerCase()] = coin.prices ?? []
   }
+
   return history
 }

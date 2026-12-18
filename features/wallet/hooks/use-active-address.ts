@@ -7,10 +7,6 @@ export type ActiveAccount = {
   isDemo: boolean
 }
 
-/**
- * One place that decides which address the rest of the app reads.
- * Real wallet wins; otherwise the public demo wallet.
- */
 export function useActiveAddress(): ActiveAccount | null {
   const { session } = useSession()
 
