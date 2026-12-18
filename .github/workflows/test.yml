@@ -1,0 +1,28 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_PROJECT_ID: test-project-id
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Lint
+        run: bun run lint
+      - name: Unit, integration, and route coverage
+        run: bun run test:coverage
+      - name: Install Playwright browser
+        run: bunx playwright install --with-deps chromium
+      - name: Build app for browser tests
+        run: bun run build
+      - name: Browser end-to-end tests
+        run: bun run test:e2e
