@@ -3,11 +3,7 @@
 import Image from "next/image"
 
 import { Input } from "@/components/ui/input"
-import {
-  Field,
-  FieldContent,
-  FieldLabel,
-} from "@/components/ui/field"
+import { Field, FieldContent, FieldLabel } from "@/components/ui/field"
 import {
   Select,
   SelectContent,
@@ -30,11 +26,18 @@ type TokenInputProps = {
   tokens: TokenOption[]
   amount: string
   usdValue: string
+  readOnly?: boolean
   onAmountChange: (value: string) => void
   onTokenChange: (symbol: string) => void
 }
 
-function TokenIcon({ token, size = 32 }: { token: TokenOption; size?: number }) {
+function TokenIcon({
+  token,
+  size = 32,
+}: {
+  token: TokenOption
+  size?: number
+}) {
   if (token.iconSrc) {
     return (
       <Image
@@ -64,6 +67,7 @@ export function TokenInput({
   tokens,
   amount,
   usdValue,
+  readOnly = false,
   onAmountChange,
   onTokenChange,
 }: TokenInputProps) {
@@ -100,7 +104,11 @@ export function TokenInput({
             type="text"
             inputMode="decimal"
             value={amount}
-            onChange={(event) => onAmountChange(event.target.value)}
+            readOnly={readOnly}
+            onChange={(event) => {
+              const next = event.target.value.replace(/[^\d.]/g, "")
+              onAmountChange(next)
+            }}
             placeholder="0.00"
             aria-label={`${label} amount`}
             className="text-background"
