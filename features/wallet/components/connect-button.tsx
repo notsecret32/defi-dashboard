@@ -1,12 +1,12 @@
 "use client"
 
-import { useConnection } from "wagmi"
 import { User, Wallet } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useAppKit } from "@reown/appkit/react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Button } from "@/components/ui/button"
+import { useSession } from "@/providers/session-provider"
 
 const connectButtonVariants = cva(
   "h-12 px-6 text-sm font-medium tracking-wider uppercase",
@@ -15,7 +15,7 @@ const connectButtonVariants = cva(
       variant: {
         default: "inline-flex",
         outline:
-          "relative z-10 hidden border-white bg-white/5 text-foreground hover:bg-white/10 sm:inline-flex dark:border-white dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10",
+          "relative z-10 border-white bg-white/5 px-3 text-foreground hover:bg-white/10 sm:px-6 dark:border-white dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10",
       },
     },
     defaultVariants: {
@@ -31,13 +31,14 @@ export function ConnectButton({
 }: Pick<ConnectButtonProps, "variant">) {
   const router = useRouter()
   const { open } = useAppKit()
-  const { isConnected } = useConnection()
+  const { session } = useSession()
 
-  const label = isConnected ? "Account" : "Connect"
-  const Icon = isConnected ? User : Wallet
+  const hasAccount = session.kind === "wallet" || session.kind === "demo"
+  const label = hasAccount ? "Account" : "Connect"
+  const Icon = hasAccount ? User : Wallet
 
   const handleClick = () => {
-    if (isConnected) {
+    if (hasAccount) {
       router.push("/account")
     } else {
       open({ view: "Connect", namespace: "eip155" })

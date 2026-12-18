@@ -1,19 +1,22 @@
 "use client"
 
-import { useConnection } from "wagmi"
 import { LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useDisconnect } from "@reown/appkit/react"
 
 import { Button } from "@/components/ui/button"
+import { useSession } from "@/providers/session-provider"
 
 export function LogoutButton() {
   const router = useRouter()
-  const { isConnected } = useConnection()
+  const { session, exitDemo } = useSession()
   const { disconnect } = useDisconnect()
+  const isDemo = session.kind === "demo"
+  const isWallet = session.kind === "wallet"
 
   const handleLogout = async () => {
-    await disconnect()
+    if (isDemo) exitDemo()
+    if (isWallet) await disconnect()
     router.replace("/")
   }
 
@@ -25,9 +28,9 @@ export function LogoutButton() {
       className="h-12 w-full tracking-wider uppercase"
       icon={<LogOut className="size-4" aria-hidden />}
       onClick={handleLogout}
-      disabled={!isConnected}
+      disabled={!isDemo && !isWallet}
     >
-      Logout
+      {isDemo ? "Exit demo" : "Logout"}
     </Button>
   )
 }

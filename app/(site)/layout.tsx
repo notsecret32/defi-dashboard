@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
+import { DemoBanner } from "@/features/wallet/components/demo-banner"
 
 export default function SiteLayout({
   children,
@@ -18,6 +19,7 @@ export default function SiteLayout({
       />
       <div className="relative flex min-h-svh flex-col">
         <Header />
+        <DemoBanner />
         <main className="flex-1">{children}</main>
         <Footer />
       </div>

@@ -5,11 +5,17 @@ import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { navigation } from "@/config/navigation"
 
-export function HeaderNavigation() {
+export function HeaderNavigation({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname()
 
   return (
-    <nav className="hidden h-16 items-center rounded-lg bg-white/5 px-3 backdrop-blur-md md:flex">
+    <nav
+      className={
+        mobile
+          ? "flex h-12 items-center overflow-x-auto rounded-lg bg-white/5 px-2"
+          : "hidden h-16 items-center rounded-lg bg-white/5 px-3 backdrop-blur-md lg:flex"
+      }
+    >
       <ul className="flex items-center gap-0.5">
         {navigation.map((item) => {
           const isActive = pathname === item.href

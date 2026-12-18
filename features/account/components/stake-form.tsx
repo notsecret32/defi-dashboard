@@ -1,125 +1,69 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
+import { sepolia } from "viem/chains"
+import { formatUnits } from "viem"
 
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { StakeDetails } from "@/features/account/components/stake-details"
+import { useStakeActions } from "@/features/staking/hooks/use-stake-actions"
+import { useStakingInfo } from "@/features/staking/hooks/use-staking-info"
+import { TokenIcon } from "@/components/shared/token-icon"
+import { formatAddress, formatPercent, formatTokenAmount } from "@/lib/format"
+import { parseTokenAmount } from "@/lib/math"
+import { useSession } from "@/providers/session-provider"
 
-type TokenOption = {
-  symbol: string
-  name: string
-  iconSrc?: string
-  iconBg: string
-  balance: string
-}
+const DECIMALS = 18
 
-const TOKENS: TokenOption[] = [
-  {
-    symbol: "TON",
-    name: "Toncoin",
-    iconSrc: "/landing/ton-coin.webp",
-    iconBg: "#0098ea",
-    balance: "2800",
-  },
-  {
-    symbol: "USDT",
-    name: "Tether",
-    iconBg: "#26a17b",
-    balance: "25563",
-  },
-  {
-    symbol: "ETH",
-    name: "Ethereum",
-    iconBg: "#627eea",
-    balance: "12.4",
-  },
-]
+export function StakeForm() {
+  const { chain, capabilities } = useSession()
+  const info = useStakingInfo()
+  const actions = useStakeActions(info.deployment, chain)
+  const [amount, setAmount] = useState("")
+  const parsed = parseTokenAmount(amount, DECIMALS)
+  const apy = Number(info.apyBps) / 100
+  const needsApproval = parsed != null && parsed > 0n && info.allowance < parsed
 
-function findToken(symbol: string) {
-  return TOKENS.find((token) => token.symbol === symbol) ?? TOKENS[0]
-}
-
-function TokenIcon({ token }: { token: TokenOption }) {
-  if (token.iconSrc) {
+  if (chain?.id !== sepolia.id) {
     return (
-      <Image
-        src={token.iconSrc}
-        alt=""
-        width={32}
-        height={32}
-        className="size-8 rounded-full"
-      />
+      <p className="text-sm text-muted-foreground">
+        Staking runs on Sepolia so you can try it without real funds. Switch
+        network to Sepolia to stake the test token.
+      </p>
     )
   }
 
-  return (
-    <span
-      aria-hidden
-      className="flex size-8 items-center justify-center rounded-full text-xs font-bold text-white"
-      style={{ backgroundColor: token.iconBg }}
-    >
-      {token.symbol.slice(0, 1)}
-    </span>
-  )
-}
+  if (info.isMissing || !info.deployment) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        The test pool is not deployed yet. Deploy{" "}
+        <code>contracts/solidity/DashboardStaking.sol</code> to Sepolia, then
+        set the token and pool addresses in <code>contracts/addresses.ts</code>.
+      </p>
+    )
+  }
 
-export function StakeForm() {
-  const [token, setToken] = useState(TOKENS[0])
-  const [amount, setAmount] = useState("")
-
-  const hasAmount = amount.trim() !== "" && Number(amount) > 0
-
-  const detailRows = [
-    { label: "Momentary APY", value: "4.00%" },
-    { label: "Total staked", value: `32,199,763 ${token.symbol}` },
-    { label: "Stakers", value: "51,000" },
-    {
-      label: "Exchange rate",
-      value: `1 ts${token.symbol} ≈ 1.0261 ${token.symbol}`,
-      valueClassName: "text-right tabular-nums text-chart-3",
-    },
-    { label: "Pool address", value: "EQCk...uqR" },
-    { label: "Exchange fee", value: `0 ${token.symbol}` },
-  ]
+  const yearly =
+    parsed == null
+      ? "—"
+      : `${formatTokenAmount((parsed * info.apyBps) / 10_000n, DECIMALS)} DTT`
 
   return (
     <FieldGroup className="gap-4">
       <div className="flex flex-col gap-4 rounded-lg bg-foreground px-4 py-4 text-background">
         <div className="flex items-center justify-between gap-3">
-          <Select
-            value={token.symbol}
-            onValueChange={(symbol) => setToken(findToken(symbol))}
-          >
-            <SelectTrigger
-              variant="ghost"
-              size="token"
-              aria-label="Select stake token"
-              className="font-semibold tracking-wide"
-            >
-              <SelectValue placeholder="Token" />
-            </SelectTrigger>
-            <SelectContent>
-              {TOKENS.map((option) => (
-                <SelectItem key={option.symbol} value={option.symbol}>
-                  <TokenIcon token={option} />
-                  <span>{option.symbol}</span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
+          <div className="flex items-center gap-2 font-semibold">
+            <TokenIcon
+              symbol="DTT"
+              color="#ffd029"
+              className="text-background"
+            />
+            DTT
+          </div>
           <span className="rounded-full bg-background/5 px-3 py-2 text-sm text-background/70">
-            Balance: {token.balance} {token.symbol}
+            Balance: {formatTokenAmount(info.walletBalance, DECIMALS)} DTT
           </span>
         </div>
 
@@ -129,28 +73,97 @@ export function StakeForm() {
           type="text"
           inputMode="decimal"
           value={amount}
-          onChange={(event) => setAmount(event.target.value)}
+          onChange={(event) =>
+            setAmount(event.target.value.replace(/[^\d.]/g, ""))
+          }
           placeholder="0.00"
           aria-label="Stake amount"
           className="py-4 text-center text-background placeholder:text-background/30"
         />
 
         <div className="flex items-center justify-between gap-3 text-sm text-background/50">
-          <span>Est. yearly reward</span>
-          <span className="tabular-nums">4.00% APY</span>
+          <button
+            type="button"
+            className="font-semibold tracking-wide uppercase hover:text-background"
+            onClick={() => setAmount(formatUnits(info.walletBalance, DECIMALS))}
+          >
+            Max
+          </button>
+          <span className="tabular-nums">Est. yearly reward {yearly}</span>
         </div>
+      </div>
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Button
+          type="button"
+          size="lg"
+          disabled={!capabilities.canSwap || parsed == null || parsed === 0n}
+          loading={
+            actions.isPending &&
+            (actions.action === "approve" || actions.action === "stake")
+          }
+          className="h-16 text-base font-semibold tracking-wider uppercase"
+          onClick={() => {
+            if (!parsed) return
+            if (needsApproval) void actions.approve(parsed)
+            else void actions.stake(parsed)
+          }}
+        >
+          {capabilities.isDemo
+            ? "Connect to stake"
+            : needsApproval
+              ? "1. Approve"
+              : "Stake"}
+        </Button>
+        <Button
+          type="button"
+          size="lg"
+          variant="secondary"
+          disabled={
+            !capabilities.canSwap ||
+            parsed == null ||
+            parsed === 0n ||
+            parsed > info.staked
+          }
+          loading={actions.isPending && actions.action === "unstake"}
+          className="h-16 text-base font-semibold tracking-wider uppercase"
+          onClick={() => {
+            if (parsed) void actions.unstake(parsed)
+          }}
+        >
+          Unstake
+        </Button>
       </div>
 
       <Button
         type="button"
         size="lg"
-        disabled={!hasAmount}
-        className="h-16 w-full text-base font-semibold tracking-wider uppercase"
+        variant="outline"
+        disabled={!capabilities.canSwap || info.reward === 0n}
+        loading={actions.isPending && actions.action === "claim"}
+        className="h-14 text-sm font-semibold tracking-wider uppercase"
+        onClick={() => void actions.claim()}
       >
-        {hasAmount ? "Stake" : "Enter an amount"}
+        Claim rewards · {formatTokenAmount(info.reward, DECIMALS)} DTT
       </Button>
 
-      <StakeDetails rows={detailRows} />
+      <StakeDetails
+        rows={[
+          { label: "Momentary APY", value: formatPercent(apy) },
+          {
+            label: "Your stake",
+            value: `${formatTokenAmount(info.staked, DECIMALS)} DTT`,
+          },
+          {
+            label: "Pending reward",
+            value: `${formatTokenAmount(info.reward, DECIMALS)} DTT`,
+          },
+          {
+            label: "Pool address",
+            value: formatAddress(info.deployment.pool),
+          },
+        ]}
+      />
     </FieldGroup>
   )
 }
