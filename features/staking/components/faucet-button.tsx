@@ -23,7 +23,7 @@ export function FaucetButton() {
       type="button"
       variant="secondary"
       size="lg"
-      className="h-12 px-3 text-xs font-medium tracking-wider uppercase sm:px-4 sm:text-sm"
+      className="h-10 px-2.5 text-xs font-medium tracking-wider uppercase sm:h-12 sm:px-4 sm:text-sm"
       icon={<Droplets className="size-4" aria-hidden />}
       loading={pending}
       disabled={!capabilities.canSwap}

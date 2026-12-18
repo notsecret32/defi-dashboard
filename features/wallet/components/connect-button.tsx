@@ -9,13 +9,13 @@ import { Button } from "@/components/ui/button"
 import { useSession } from "@/providers/session-provider"
 
 const connectButtonVariants = cva(
-  "h-12 px-6 text-sm font-medium tracking-wider uppercase",
+  "h-10 px-2.5 text-sm font-medium tracking-wider uppercase sm:h-12 sm:px-6",
   {
     variants: {
       variant: {
         default: "inline-flex",
         outline:
-          "relative z-10 border-white bg-white/5 px-3 text-foreground hover:bg-white/10 sm:px-6 dark:border-white dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10",
+          "relative z-10 border-white bg-white/5 text-foreground hover:bg-white/10 dark:border-white dark:bg-white/5 dark:text-foreground dark:hover:bg-white/10",
       },
     },
     defaultVariants: {
@@ -54,7 +54,7 @@ export function ConnectButton({
       icon={<Icon className="size-5" aria-hidden />}
       onClick={handleClick}
     >
-      {label}
+      <span className="hidden sm:inline">{label}</span>
     </Button>
   )
 }

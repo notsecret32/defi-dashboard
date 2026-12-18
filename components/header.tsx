@@ -11,11 +11,11 @@ import { NetworkSwitcher } from "@/features/wallet/components/network-switcher"
 export function Header() {
   return (
     <header className="relative z-10 w-full">
-      <Container className="relative flex h-24 items-center justify-between">
+      <Container className="relative flex h-16 items-center justify-between gap-2 sm:h-24">
         <Link
           href="/"
           aria-label="DeFi Dashboard home"
-          className="relative z-10 flex h-full shrink-0 items-center"
+          className="relative z-10 flex h-full min-w-0 shrink items-center"
         >
           <Image
             src="/landing/logo.webp"
@@ -23,7 +23,7 @@ export function Header() {
             width={1634}
             height={370}
             priority
-            className="block h-10 w-auto"
+            className="block h-7 w-auto sm:h-10"
           />
         </Link>
 
@@ -31,7 +31,7 @@ export function Header() {
           <HeaderNavigation />
         </div>
 
-        <div className="relative z-10 flex max-w-[68%] flex-wrap items-center justify-end gap-2 sm:max-w-none sm:gap-3">
+        <div className="relative z-10 flex shrink-0 items-center justify-end gap-1.5 sm:gap-3">
           <FaucetButton />
           <NetworkSwitcher />
           <DemoButton />

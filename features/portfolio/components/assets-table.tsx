@@ -47,7 +47,41 @@ export function AssetsTable({ rows, priceOf, isPending }: AssetsTableProps) {
 
   return (
     <Panel className="overflow-hidden p-0">
-      <div className="overflow-x-auto">
+      <ul className="sm:hidden">
+        {visible.map((row) => {
+          const price = priceOf(row.token)
+          const usd = tokenUsd(row.balance, row.token.decimals, price)
+
+          return (
+            <li
+              key={row.token.symbol}
+              className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 last:border-b-0"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <TokenIcon symbol={row.token.symbol} color={row.token.color} />
+                <div className="min-w-0">
+                  <p className="font-medium text-foreground">
+                    {row.token.symbol}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {formatTokenAmount(row.balance, row.token.decimals)}
+                  </p>
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="text-sm font-medium text-foreground tabular-nums">
+                  {formatUSD(usd)}
+                </p>
+                <p className="text-xs text-muted-foreground tabular-nums">
+                  {formatUSD(price)}
+                </p>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+
+      <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[36rem] text-sm">
           <thead>
             <tr className="border-b border-border text-left text-muted-foreground">

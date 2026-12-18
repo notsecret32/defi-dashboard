@@ -24,7 +24,8 @@ export function SwapDetails({ rows }: SwapDetailsProps) {
             <dt className="text-muted-foreground">{row.label}</dt>
             <dd
               className={
-                row.valueClassName ?? "text-right text-foreground tabular-nums"
+                row.valueClassName ??
+                "min-w-0 text-right break-words text-foreground tabular-nums"
               }
             >
               {row.value}

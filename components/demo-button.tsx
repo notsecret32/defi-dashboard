@@ -30,14 +30,14 @@ export function DemoButton() {
       aria-label={isDemo ? "Exit demo mode" : "Enter demo mode"}
       aria-pressed={isDemo}
       className={cn(
-        "relative z-10 h-12 px-5 text-sm font-medium tracking-wider uppercase",
+        "relative z-10 h-10 px-2.5 text-sm font-medium tracking-wider uppercase sm:h-12 sm:px-5",
         isDemo
           ? "border-primary/50 bg-accent text-accent-foreground hover:bg-accent/80 dark:border-primary/50 dark:bg-accent dark:text-accent-foreground dark:hover:bg-accent/80"
           : "bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground dark:bg-white/5 dark:hover:bg-white/10"
       )}
       onClick={isDemo ? exitDemo : () => enterDemo()}
     >
-      {isDemo ? "Exit" : "Demo"}
+      <span className="hidden sm:inline">{isDemo ? "Exit" : "Demo"}</span>
     </Button>
   )
 }

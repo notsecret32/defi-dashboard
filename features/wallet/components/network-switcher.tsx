@@ -26,7 +26,7 @@ export function NetworkSwitcher() {
         type="button"
         size="lg"
         loading={isPending}
-        className="h-12 px-3 text-xs font-medium tracking-wider uppercase sm:px-4 sm:text-sm"
+        className="h-10 px-2.5 text-xs font-medium tracking-wider uppercase sm:h-12 sm:px-4 sm:text-sm"
         onClick={() => mutate({ chainId: arbitrum.id })}
       >
         Switch network
@@ -52,7 +52,7 @@ export function NetworkSwitcher() {
     <Select value={String(chainId)} onValueChange={changeChain}>
       <SelectTrigger
         aria-label="Switch network"
-        className="h-12 max-w-28 border-white/10 bg-white/5 px-3 sm:max-w-none"
+        className="h-10 max-w-24 border-white/10 bg-white/5 px-2 sm:h-12 sm:max-w-none sm:px-3"
         disabled={isPending}
       >
         <SelectValue placeholder="Network" />

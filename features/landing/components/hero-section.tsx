@@ -87,10 +87,10 @@ export function HeroSection() {
 
       <div className="animate-fade-up relative z-20 mx-auto flex w-fit max-w-full flex-col items-center gap-12 text-center">
         <div className="flex flex-col items-center gap-6">
-          <h1 className="font-display text-5xl leading-none font-bold tracking-tight text-foreground sm:text-6xl md:text-8xl">
+          <h1 className="max-w-full font-display text-4xl leading-none font-bold tracking-tight text-balance text-foreground sm:text-6xl md:text-8xl">
             Swap like a pro
           </h1>
-          <p className="font-display text-3xl font-bold text-foreground sm:text-5xl md:text-6xl md:whitespace-nowrap">
+          <p className="max-w-full font-display text-2xl font-bold text-balance text-foreground sm:text-5xl md:text-6xl md:whitespace-nowrap">
             Anytime. Anywhere
           </p>
           <p className="max-w-2xl text-lg leading-8 text-muted-foreground md:text-2xl">

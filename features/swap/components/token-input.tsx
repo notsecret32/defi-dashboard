@@ -78,7 +78,7 @@ export function TokenInput({
       </FieldLabel>
 
       <FieldContent className="gap-3">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center justify-between gap-3">
           <Select value={token.symbol} onValueChange={onTokenChange}>
             <SelectTrigger
               variant="ghost"
@@ -111,12 +111,12 @@ export function TokenInput({
             }}
             placeholder="0.00"
             aria-label={`${label} amount`}
-            className="text-background"
+            className="min-w-0 text-2xl text-background sm:text-4xl"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3 text-sm text-background/50">
-          <span>
+        <div className="flex min-w-0 items-center justify-between gap-3 text-sm text-background/50">
+          <span className="min-w-0 truncate">
             Balance: {token.balance} {token.symbol}
           </span>
           <span>≈ {usdValue}</span>
