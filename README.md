@@ -60,15 +60,12 @@ Useful scripts: `bun run typecheck`, `bun run lint`, `bun run build`.
 
 ### Sepolia staking pool
 
-The faucet and stake forms read addresses from `contracts/addresses.ts`. Until that map is filled, the UI explains that the pool is not deployed.
+Already deployed. Addresses live in `contracts/addresses.ts`.
 
-1. Open [Remix](https://remix.ethereum.org/) and paste `contracts/solidity/DashboardStaking.sol`.
-2. Compile with Solidity `0.8.24`.
-3. Deploy `TestToken` to Sepolia, then `StakingPool` with the token address and `800` (8% APY, in basis points).
-4. Call `TestToken.setMinter(poolAddress)` once.
-5. Paste both addresses into `STAKING_BY_CHAIN` for Sepolia.
+- Token (DTT): [`0xBa8bdD0C3eFbf7F12777AC240D985203BBa15f6a`](https://sepolia.etherscan.io/address/0xBa8bdD0C3eFbf7F12777AC240D985203BBa15f6a)
+- Pool, 8% APY: [`0xAAD6fFF6174a6a9bd9E831163b608808f156e7d8`](https://sepolia.etherscan.io/address/0xAAD6fFF6174a6a9bd9E831163b608808f156e7d8)
 
-`Mint` in the header calls `mint()` and credits 1000 DTT. Stake still needs a small amount of Sepolia ETH for gas.
+On Sepolia, **Mint** in the header calls `mint()` and credits 1000 DTT. Staking still needs a little Sepolia ETH for gas. Source: `contracts/solidity/DashboardStaking.sol`.
 
 ---
 

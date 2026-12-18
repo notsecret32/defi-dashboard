@@ -2,7 +2,7 @@ import { arbitrum, base, sepolia } from "viem/chains"
 
 import { SupportedChainId } from "@/types/web3"
 
-export type TokenSymbol = "ETH" | "USDC" | "USDT" | "ARB" | "WBTC"
+export type TokenSymbol = "ETH" | "USDC" | "USDT" | "ARB" | "WBTC" | "DTT"
 
 export type AppToken = {
   symbol: TokenSymbol

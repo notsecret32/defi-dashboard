@@ -3,6 +3,7 @@
 import { useBalance, useReadContracts } from "wagmi"
 
 import { erc20Abi } from "@/contracts/abi/erc20"
+import { getStaking } from "@/contracts/addresses"
 import { AppToken, getTokens } from "@/contracts/tokens"
 import { useActiveAddress } from "@/features/wallet/hooks/use-active-address"
 
@@ -13,7 +14,21 @@ export type TokenBalance = {
 
 export function usePortfolioBalances() {
   const account = useActiveAddress()
-  const tokens = getTokens(account?.chainId)
+  const staking = getStaking(account?.chainId)
+  const tokens = [
+    ...getTokens(account?.chainId),
+    ...(staking
+      ? [
+          {
+            symbol: "DTT",
+            name: "Dashboard Test Token",
+            decimals: 18,
+            address: staking.token,
+            color: "#ffd029",
+          } satisfies AppToken,
+        ]
+      : []),
+  ]
   const erc20 = tokens.filter((token) => token.address !== null)
 
   const native = useBalance({
