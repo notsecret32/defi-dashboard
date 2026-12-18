@@ -35,7 +35,8 @@ export function StakingCard() {
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Switch to Sepolia to stake the test token.
+          Staking is on Sepolia testnet, not {chain?.name ?? "this network"}.
+          Open staking and switch networks to mint free DTT.
         </p>
       )}
 

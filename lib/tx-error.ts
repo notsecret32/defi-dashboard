@@ -20,6 +20,14 @@ export function getTxErrorMessage(error: unknown): string {
     return error.shortMessage
   }
 
-  if (error instanceof Error && error.message) return error.message
-  return "Something went wrong. Try again."
+  const message =
+    error instanceof Error && error.message
+      ? error.message
+      : "Something went wrong. Try again."
+
+  if (message.toLowerCase().includes("origin")) {
+    return "The wallet extension crashed while adding the network. Approve the network in the wallet, or add Sepolia manually (chain ID 11155111) and try again."
+  }
+
+  return message
 }

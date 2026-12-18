@@ -12,8 +12,9 @@ Non-custodial web interface for managing crypto assets on EVM networks (**Arbitr
 
 ### Quick test (no personal funds required)
 
-- **Demo Mode:** _View demo wallet_ injects a public address so recruiters can load real on-chain balances and charts without connecting an extension.
-- **Testnet Faucet:** On **Sepolia**, _Mint Test Tokens_ mints free test ERC-20s for trying swap and staking flows.
+- **Demo:** read-only view of a public wallet (`vitalik.eth`). Balances and charts are live. Swap and staking cannot sign — connect your own wallet for that.
+- **Testnet (Sepolia):** connect a wallet, switch to Sepolia, then **Mint 1,000 DTT** on the staking page. You still need a little Sepolia ETH for gas. Staking lives here; swaps usually do not.
+- **Mainnet (Arbitrum, Base):** connect a wallet and swap real funds. Staking is not on these networks.
 
 ---
 
@@ -65,7 +66,7 @@ Already deployed. Addresses live in `contracts/addresses.ts`.
 - Token (DTT): [`0xBa8bdD0C3eFbf7F12777AC240D985203BBa15f6a`](https://sepolia.etherscan.io/address/0xBa8bdD0C3eFbf7F12777AC240D985203BBa15f6a)
 - Pool, 8% APY: [`0xAAD6fFF6174a6a9bd9E831163b608808f156e7d8`](https://sepolia.etherscan.io/address/0xAAD6fFF6174a6a9bd9E831163b608808f156e7d8)
 
-On Sepolia, **Mint** in the header calls `mint()` and credits 1000 DTT. Staking still needs a little Sepolia ETH for gas. Source: `contracts/solidity/DashboardStaking.sol`.
+On the staking page, **Mint 1,000 DTT** calls `mint()` on Sepolia. Staking still needs a little Sepolia ETH for gas. Source: `contracts/solidity/DashboardStaking.sol`.
 
 ---
 

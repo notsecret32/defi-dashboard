@@ -9,6 +9,10 @@ import { useToast } from "@/components/toast-provider"
 import { getTxErrorMessage } from "@/lib/tx-error"
 import { useSession } from "@/providers/session-provider"
 
+type TrackedTxOptions = {
+  success?: string
+}
+
 /** Sign, wait for the receipt, toast each step, then refresh reads. */
 export function useTrackedTx() {
   const { chain } = useSession()
@@ -17,18 +21,26 @@ export function useTrackedTx() {
   const queryClient = useQueryClient()
   const [pending, setPending] = useState(false)
 
-  const send = async (description: string, write: () => Promise<Hash>) => {
+  const send = async (
+    description: string,
+    write: () => Promise<Hash>,
+    options?: TrackedTxOptions
+  ) => {
     if (!chain || !publicClient) return
 
     setPending(true)
-    push({ title: "Waiting for signature", description })
+    push({ title: "Confirm in your wallet", description })
 
     try {
       const hash = await write()
       const href = `${chain.explorerBaseUrl}/tx/${hash}`
-      push({ title: "Transaction in the network", href })
       await publicClient.waitForTransactionReceipt({ hash })
-      push({ title: "Transaction confirmed", href, tone: "success" })
+      push({
+        title: "Transaction confirmed",
+        description: options?.success,
+        href,
+        tone: "success",
+      })
       await queryClient.invalidateQueries()
     } catch (error) {
       push({

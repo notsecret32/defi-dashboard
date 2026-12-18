@@ -18,16 +18,25 @@ if (!projectId) {
   throw new Error("Project ID is not defined")
 }
 
+const origin =
+  typeof window === "undefined" ? "http://localhost:3000" : window.location.origin
+
 createAppKit({
   adapters: [wagmiAdapter],
   projectId,
   networks,
-  defaultNetwork: networks[0],
+  // Keep the wallet's current chain. Forcing Arbitrum makes Sepolia wallets
+  // add a network during connect, which crashes some Firefox extensions.
   metadata: {
     name: "DeFi Dashboard",
     description: "Swap like a pro. Anytime. Anywhere",
-    url: "https://localhost:3000",
-    icons: ["http://localhost:3000/favicon.ico"],
+    url: origin,
+    icons: [`${origin}/favicon.ico`],
+  },
+  features: {
+    analytics: false,
+    email: false,
+    socials: false,
   },
 })
 
@@ -39,9 +48,11 @@ export function Providers({ children, cookies }: Props) {
   return (
     <WagmiProvider config={config} initialState={initialState}>
       <QueryClientProvider client={queryClient}>
-        <SessionProvider initialDemo={initialDemo}>
-          <ToastProvider>{children}</ToastProvider>
-        </SessionProvider>
+        <ToastProvider>
+          <SessionProvider initialDemo={initialDemo}>
+            {children}
+          </SessionProvider>
+        </ToastProvider>
       </QueryClientProvider>
     </WagmiProvider>
   )

@@ -5,40 +5,35 @@ export const navigation = [
 ] as const
 
 export const footerLinks = [
-  { label: "FAQ", href: "#faq" },
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of use", href: "#" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Swap", href: "/swap" },
+  { label: "Staking", href: "/staking" },
 ] as const
 
 export const faqItems = [
   {
-    question: "What products does StenBit provide?",
+    question: "What is the difference between Demo, Testnet, and Mainnet?",
     answer:
-      "StenBit is a non-custodial DeFi platform for swapping, liquidity, staking, and yield farming across major chains — with a focus on seamless TON and cross-chain flows.",
+      "Demo only views a public wallet — balances are live, signing is off. Testnet is Sepolia: connect your wallet, mint free DTT, and stake. Mainnet is Arbitrum or Base: swaps use real funds. Staking is not on mainnet.",
   },
   {
-    question: "How do I buy Bitcoin on StenBit?",
+    question: "Why can't I swap or stake in Demo?",
     answer:
-      "Connect your wallet, open Exchange, select the asset you want to spend and BTC as the destination, then confirm the swap. Rates and fees are shown before you sign.",
+      "Demo uses someone else's public address, so this app cannot sign for it. Connect your wallet. The banner and the action button both open the wallet modal.",
   },
   {
-    question: "Where is StenBit based?",
+    question: "How do I get tokens for staking?",
     answer:
-      "StenBit is a decentralized protocol. The interface is available globally; always follow the regulations that apply in your jurisdiction.",
+      "Connect a wallet, switch to Sepolia, and press Mint 1,000 DTT on the staking page. You still need a little Sepolia ETH for gas — use the faucet link next to Mint.",
   },
   {
-    question: "Can U.S. citizens use StenBit?",
+    question: "Where do swaps work?",
     answer:
-      "Access may be restricted based on your region and local rules. Please review our terms and applicable laws before connecting a wallet.",
+      "On Arbitrum and Base, with your own wallet. Quotes can load in demo, but the swap is signed only after you connect. Sepolia usually has no swap route.",
   },
   {
-    question: "What is crypto?",
+    question: "Do I keep control of my tokens?",
     answer:
-      "Cryptocurrency is digital money secured by cryptography and recorded on blockchains. You can hold, send, and trade it without traditional banks as intermediaries.",
-  },
-  {
-    question: "How to trade crypto on StenBit?",
-    answer:
-      "Connect a wallet, pick a pair on Exchange, enter the amount, review the quote, and confirm the transaction in your wallet. Assets stay under your control.",
+      "Yes. The app is non-custodial. Tokens move only when you approve, swap, mint, stake, unstake, or claim in your wallet.",
   },
 ] as const

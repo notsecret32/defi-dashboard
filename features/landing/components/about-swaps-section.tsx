@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { Container } from "@/components/shared/container"
 import { Section } from "@/components/shared/section"
@@ -35,23 +34,6 @@ export function AboutSwapsSection() {
           className="animate-fade-up flex flex-col items-start gap-12"
           style={{ animationDelay: "120ms" }}
         >
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label="Previous"
-              className="flex h-12 w-14 items-center justify-center rounded-lg border-2 border-white/10 bg-secondary text-foreground transition-colors hover:bg-white/10"
-            >
-              <ChevronLeft className="size-6" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next"
-              className="flex h-12 w-14 items-center justify-center rounded-lg border-2 border-white/10 bg-secondary text-foreground transition-colors hover:bg-white/10"
-            >
-              <ChevronRight className="size-6" />
-            </button>
-          </div>
-
           <div className="flex max-w-3xl flex-col gap-8">
             <h2 className="font-display text-4xl leading-none font-bold text-foreground sm:text-6xl md:text-7xl">
               Seamless
@@ -61,10 +43,9 @@ export function AboutSwapsSection() {
               Swaps
             </h2>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-              Easily and securely move and convert assets across all major
-              blockchains with our platform. Our solution allows for smooth and
-              reliable transfer of digital assets, providing flexible access to
-              a variety of blockchains.
+              Swap on Arbitrum or Base with your own wallet. Demo can preview
+              a quote, but only a connected wallet can sign. Staking uses free
+              DTT on Sepolia, not real funds.
             </p>
           </div>
 

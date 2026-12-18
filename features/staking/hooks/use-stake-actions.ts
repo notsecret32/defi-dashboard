@@ -16,10 +16,15 @@ export function useStakeActions() {
 
   const write = (
     description: string,
-    args: Parameters<typeof mutateAsync>[0]
+    args: Parameters<typeof mutateAsync>[0],
+    success?: string
   ) => {
     if (!chain) return
-    return send(description, () => mutateAsync({ ...args, chainId: chain.id }))
+    return send(
+      description,
+      () => mutateAsync({ ...args, chainId: chain.id }),
+      { success }
+    )
   }
 
   return {
@@ -27,46 +32,66 @@ export function useStakeActions() {
     deployment,
     approve: (amount: bigint) => {
       if (!deployment) return
-      return write("Allow the pool to spend your test tokens.", {
-        address: deployment.token,
-        abi: erc20Abi,
-        functionName: "approve",
-        args: [deployment.pool, amount],
-      })
+      return write(
+        "Allow the pool to spend your test tokens.",
+        {
+          address: deployment.token,
+          abi: erc20Abi,
+          functionName: "approve",
+          args: [deployment.pool, amount],
+        },
+        "Approved. Press Stake to lock the tokens."
+      )
     },
     stake: (amount: bigint) => {
       if (!deployment) return
-      return write("Stake tokens into the pool.", {
-        address: deployment.pool,
-        abi: stakingAbi,
-        functionName: "stake",
-        args: [amount],
-      })
+      return write(
+        "Stake tokens into the pool.",
+        {
+          address: deployment.pool,
+          abi: stakingAbi,
+          functionName: "stake",
+          args: [amount],
+        },
+        "Staked. Rewards accrue in the pool until you claim them."
+      )
     },
     unstake: (amount: bigint) => {
       if (!deployment) return
-      return write("Withdraw tokens from the pool.", {
-        address: deployment.pool,
-        abi: stakingAbi,
-        functionName: "unstake",
-        args: [amount],
-      })
+      return write(
+        "Withdraw tokens from the pool.",
+        {
+          address: deployment.pool,
+          abi: stakingAbi,
+          functionName: "unstake",
+          args: [amount],
+        },
+        "Unstaked. DTT is back in your wallet."
+      )
     },
     claim: () => {
       if (!deployment) return
-      return write("Claim the accrued reward.", {
-        address: deployment.pool,
-        abi: stakingAbi,
-        functionName: "claim",
-      })
+      return write(
+        "Claim the accrued reward.",
+        {
+          address: deployment.pool,
+          abi: stakingAbi,
+          functionName: "claim",
+        },
+        "Reward claimed."
+      )
     },
     mint: () => {
       if (!deployment) return
-      return write("Mint 1000 test tokens to your wallet.", {
-        address: deployment.token,
-        abi: erc20Abi,
-        functionName: "mint",
-      })
+      return write(
+        "Mint 1,000 DTT test tokens to your wallet. This does not cost real money, only Sepolia gas.",
+        {
+          address: deployment.token,
+          abi: erc20Abi,
+          functionName: "mint",
+        },
+        "1,000 DTT added. Enter an amount below and press Stake."
+      )
     },
   }
 }

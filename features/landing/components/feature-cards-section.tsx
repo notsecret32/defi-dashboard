@@ -7,29 +7,37 @@ import { cn } from "@/lib/utils"
 
 const cards = [
   {
-    title: "Built to Last",
-    body: "Built in alliance with TON Core Developers.",
+    title: "Demo",
+    body: "Browse a public wallet with live balances. Nothing is signed.",
+    href: "/account",
+    link: "Open portfolio",
     tint: "bg-chart-4/10",
     iconClass: "text-chart-4/25",
     Icon: Diamond,
   },
   {
     title: "Open Source",
-    body: "The future must be accessible to all, so our protocol is open source.",
+    body: "The interface is open source. Read the contracts and the app code.",
+    href: "https://github.com/notsecret32/defi-dashboard",
+    link: "View source",
     tint: "bg-primary/10",
     iconClass: "text-primary/25",
     Icon: Code2,
   },
   {
-    title: "Secure",
-    body: "We have been audited by Certik, a top-ranked blockchain security company.",
+    title: "Your keys",
+    body: "Swaps and stakes are signed in your wallet. This app never holds funds.",
+    href: "/swap",
+    link: "Try a swap",
     tint: "bg-chart-2/10",
     iconClass: "text-chart-2/25",
     Icon: Shield,
   },
   {
-    title: "Non-Custodial",
-    body: "The stakes remain completely under your control, without intermediaries.",
+    title: "Sepolia staking",
+    body: "Mint free DTT on testnet and stake it. Mainnet funds are not used.",
+    href: "/staking",
+    link: "Open staking",
     tint: "bg-chart-5/10",
     iconClass: "text-chart-5/25",
     Icon: Wallet,
@@ -65,10 +73,13 @@ export function FeatureCardsSection() {
 
                 <div className="mt-auto flex items-end justify-between pt-10">
                   <Link
-                    href="#"
+                    href={card.href}
+                    {...(card.href.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
                     className="text-base text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
                   >
-                    Read more
+                    {card.link}
                   </Link>
                   <card.Icon
                     className={cn("size-14 shrink-0", card.iconClass)}

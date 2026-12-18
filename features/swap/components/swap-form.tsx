@@ -2,10 +2,12 @@
 
 import { useState } from "react"
 import { formatUnits } from "viem"
+import { base } from "viem/chains"
 import { ArrowDownUp } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"
+import { Panel } from "@/components/shared/panel"
 import { AppToken, getTokens } from "@/contracts/tokens"
 import { usePortfolioBalances } from "@/features/portfolio/hooks/use-portfolio-balances"
 import { useTokenPrices } from "@/features/portfolio/hooks/use-token-prices"
@@ -18,6 +20,8 @@ import {
 } from "@/features/swap/components/token-input"
 import { useSwapQuote } from "@/features/swap/hooks/use-swap-quote"
 import { useActiveAddress } from "@/features/wallet/hooks/use-active-address"
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet"
+import { useSelectChain } from "@/features/wallet/hooks/use-select-chain"
 import { formatTokenAmount, formatUSD, parseTokenAmount } from "@/lib/format"
 import { useSession } from "@/providers/session-provider"
 
@@ -85,20 +89,27 @@ function SwapFields() {
   else if (quote.isError) route = "No route"
   else if (quote.data) route = "LI.FI"
 
+  const sendBalance =
+    balances.find((item) => item.token.symbol === send.symbol)?.balance ?? 0n
+  const insufficient = parsed != null && parsed > sendBalance
+  const sameToken = send.symbol === receive.symbol
+
   return (
     <FieldGroup className="gap-4">
+      <SwapNotice />
+
       <div className="relative flex flex-col">
         <TokenInput
-          label="You Get"
-          token={optionBySymbol(options, receive.symbol)}
+          label="You send"
+          token={optionBySymbol(options, send.symbol)}
           tokens={options}
-          amount={receiveAmount}
-          usdValue={quote.data ? formatUSD(quote.data.toAmountUsd) : "$0.00"}
-          readOnly
-          onAmountChange={() => undefined}
+          amount={sendAmount}
+          usdValue={usdLabel(sendAmount, priceOf(send))}
+          onMax={() => setSendAmount(formatUnits(sendBalance, send.decimals))}
+          onAmountChange={setSendAmount}
           onTokenChange={(symbol) => {
-            if (symbol === send.symbol) setSendSymbol(receive.symbol)
-            setReceiveSymbol(symbol)
+            if (symbol === receive.symbol) setReceiveSymbol(send.symbol)
+            setSendSymbol(symbol)
           }}
         />
 
@@ -119,26 +130,36 @@ function SwapFields() {
         </div>
 
         <TokenInput
-          label="You Send"
-          token={optionBySymbol(options, send.symbol)}
+          label="You get"
+          token={optionBySymbol(options, receive.symbol)}
           tokens={options}
-          amount={sendAmount}
-          usdValue={usdLabel(sendAmount, priceOf(send))}
-          onAmountChange={setSendAmount}
+          amount={receiveAmount}
+          usdValue={quote.data ? formatUSD(quote.data.toAmountUsd) : "$0.00"}
+          readOnly
+          onAmountChange={() => undefined}
           onTokenChange={(symbol) => {
-            if (symbol === receive.symbol) setReceiveSymbol(send.symbol)
-            setSendSymbol(symbol)
+            if (symbol === send.symbol) setSendSymbol(receive.symbol)
+            setReceiveSymbol(symbol)
           }}
         />
       </div>
 
       <Slippage value={slippage} onChange={setSlippage} />
 
+      {insufficient ? (
+        <p className="text-sm text-chart-4">
+          Amount is higher than your {send.symbol} balance.
+        </p>
+      ) : null}
+
       {quote.isError ? (
         <p className="text-sm text-chart-4">
           {quote.error instanceof Error
             ? quote.error.message
             : "Could not load a quote."}
+          {chain?.tier === "testnet"
+            ? " Sepolia usually has no swap liquidity. Use Arbitrum or Base."
+            : ""}
         </p>
       ) : null}
 
@@ -146,11 +167,14 @@ function SwapFields() {
         owner={account?.address}
         from={send}
         amount={parsed}
+        balance={sendBalance}
         quote={quote.data}
         isQuoteLoading={quote.isFetching || quote.isDebouncing}
+        sameToken={sameToken}
         canSign={capabilities.canSwap}
         isDemo={capabilities.isDemo}
         chainId={chain?.id}
+        isTestnet={chain?.tier === "testnet"}
       />
 
       <SwapDetails
@@ -179,6 +203,57 @@ function SwapFields() {
       />
     </FieldGroup>
   )
+}
+
+function SwapNotice() {
+  const { capabilities, chain } = useSession()
+  const openWallet = useOpenWallet()
+  const { selectChain, isPending } = useSelectChain()
+
+  if (capabilities.isDemo) {
+    return (
+      <Panel className="flex flex-col gap-3">
+        <p className="text-sm text-muted-foreground">
+          Demo can preview a quote, but it cannot sign. Connect your wallet on
+          Arbitrum or Base to swap real funds.
+        </p>
+        <Button type="button" size="sm" onClick={openWallet}>
+          Connect wallet
+        </Button>
+      </Panel>
+    )
+  }
+
+  if (chain?.tier === "testnet") {
+    return (
+      <Panel className="flex flex-col gap-3">
+        <p className="text-sm text-muted-foreground">
+          You are on Sepolia testnet. Swap routes usually do not exist here.
+          Switch to Base or Arbitrum for a real swap, or mint and stake DTT on
+          the staking page.
+        </p>
+        <Button
+          type="button"
+          size="sm"
+          loading={isPending}
+          onClick={() => selectChain(base.id)}
+        >
+          Switch to Base
+        </Button>
+      </Panel>
+    )
+  }
+
+  if (capabilities.usesRealFunds) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Mainnet swap. You will sign an approval if needed, then the swap. Tokens
+        leave this wallet.
+      </p>
+    )
+  }
+
+  return null
 }
 
 function toOption(

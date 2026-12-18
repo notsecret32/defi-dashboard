@@ -8,6 +8,11 @@ import {
 
 const FAQ_ITEMS = [
   {
+    question: "How do I try staking here?",
+    answer:
+      "Connect your wallet and switch to Sepolia. Mint 1,000 DTT (free, aside from gas), approve the pool, then stake. Demo mode can only preview the pool — it cannot sign.",
+  },
+  {
     question: "What is staking?",
     answer:
       "Staking means locking tokens in a smart contract to help secure a network or pool. In return you can earn rewards over time.",
@@ -20,7 +25,7 @@ const FAQ_ITEMS = [
   {
     question: "Can I unstake anytime?",
     answer:
-      "It depends on the pool rules. Some pools let you withdraw right away; others have a waiting period before tokens return to your wallet.",
+      "Yes in this pool. Unstake sends DTT back to your wallet in the same transaction. There is no lockup.",
   },
   {
     question: "Where do rewards come from?",

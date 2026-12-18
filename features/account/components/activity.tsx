@@ -28,7 +28,13 @@ export function Activity({ items = [] }: ActivityProps) {
           <div className="flex size-10 items-center justify-center rounded-full bg-chart-4/20 text-chart-4">
             <Info className="size-5" aria-hidden />
           </div>
-          <p className="text-sm text-muted-foreground">No Operations Yet</p>
+          <p className="text-sm font-medium text-foreground">
+            No activity in this view
+          </p>
+          <p className="max-w-sm text-center text-sm text-muted-foreground">
+            Confirmed swaps and stakes are in your wallet and on the explorer.
+            This list does not index them yet.
+          </p>
         </Panel>
       ) : (
         <Panel className="flex flex-col gap-0 overflow-hidden p-0">

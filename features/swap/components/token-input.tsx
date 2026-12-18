@@ -27,6 +27,7 @@ type TokenInputProps = {
   amount: string
   usdValue: string
   readOnly?: boolean
+  onMax?: () => void
   onAmountChange: (value: string) => void
   onTokenChange: (symbol: string) => void
 }
@@ -68,6 +69,7 @@ export function TokenInput({
   amount,
   usdValue,
   readOnly = false,
+  onMax,
   onAmountChange,
   onTokenChange,
 }: TokenInputProps) {
@@ -116,8 +118,19 @@ export function TokenInput({
         </div>
 
         <div className="flex min-w-0 items-center justify-between gap-3 text-sm text-background/50">
-          <span className="min-w-0 truncate">
-            Balance: {token.balance} {token.symbol}
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="truncate">
+              Balance: {token.balance} {token.symbol}
+            </span>
+            {onMax ? (
+              <button
+                type="button"
+                className="shrink-0 font-semibold tracking-wide text-background uppercase hover:text-background/80"
+                onClick={onMax}
+              >
+                Max
+              </button>
+            ) : null}
           </span>
           <span>≈ {usdValue}</span>
         </div>

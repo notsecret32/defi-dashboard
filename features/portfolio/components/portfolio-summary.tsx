@@ -25,8 +25,20 @@ export function PortfolioSummary({
 
   const copyAddress = async () => {
     if (!address) return
-    await navigator.clipboard.writeText(address)
-    push({ title: "Address copied", tone: "success" })
+    try {
+      await navigator.clipboard.writeText(address)
+      push({
+        title: "Address copied",
+        description: address,
+        tone: "success",
+      })
+    } catch {
+      push({
+        title: "Could not copy the address",
+        description: "Copy it from your wallet instead.",
+        tone: "error",
+      })
+    }
   }
 
   return (

@@ -14,6 +14,15 @@ export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [
   sepolia,
 ]
 
+/** Public RPCs wallets can add. WalletConnect's proxy URL crashes some extensions. */
+export const customRpcUrls = {
+  [`eip155:${arbitrum.id}`]: [{ url: "https://arbitrum-one-rpc.publicnode.com" }],
+  [`eip155:${base.id}`]: [{ url: "https://base-rpc.publicnode.com" }],
+  [`eip155:${sepolia.id}`]: [
+    { url: "https://ethereum-sepolia-rpc.publicnode.com" },
+  ],
+}
+
 export const wagmiAdapter = new WagmiAdapter({
   storage: createStorage({
     storage: cookieStorage,
@@ -21,6 +30,7 @@ export const wagmiAdapter = new WagmiAdapter({
   ssr: true,
   projectId,
   networks,
+  customRpcUrls,
 })
 
 export const config = wagmiAdapter.wagmiConfig

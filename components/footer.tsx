@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { AtSign, Code2, Send, X } from "lucide-react"
+import { Code2 } from "lucide-react"
 
 import { Container } from "@/components/shared/container"
 import { footerLinks } from "@/config/navigation"
@@ -11,9 +11,6 @@ const social = [
     icon: Code2,
     href: "https://github.com/notsecret32/defi-dashboard",
   },
-  { label: "LinkedIn", icon: AtSign, href: "#" },
-  { label: "Telegram", icon: Send, href: "#" },
-  { label: "X", icon: X, href: "#" },
 ] as const
 
 export function Footer() {
@@ -54,14 +51,16 @@ export function Footer() {
 
         <div className="flex items-center gap-2">
           {social.map(({ label, icon: Icon, href }) => (
-            <Link
+            <a
               key={label}
               href={href}
               aria-label={label}
+              target="_blank"
+              rel="noreferrer"
               className="flex size-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
             >
               <Icon className="size-4" />
-            </Link>
+            </a>
           ))}
         </div>
       </Container>

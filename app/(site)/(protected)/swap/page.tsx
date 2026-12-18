@@ -9,7 +9,8 @@ export default function SwapPage() {
       <Container width="narrow" className="flex flex-col gap-6">
         <PageHeading
           title="DeFi Swap"
-          description="Swap crypto tokens in a single transaction"
+          description="Quotes work in demo. Signing needs your wallet on Arbitrum or Base. Sepolia is for staking, not swaps."
+          className="max-w-xl"
         />
         <SwapForm />
       </Container>

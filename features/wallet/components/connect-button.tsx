@@ -2,10 +2,11 @@
 
 import { User, Wallet } from "lucide-react"
 import { useRouter } from "next/navigation"
-import { useAppKit } from "@reown/appkit/react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Button } from "@/components/ui/button"
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet"
+import { cn } from "@/lib/utils"
 import { useSession } from "@/providers/session-provider"
 
 const connectButtonVariants = cva(
@@ -24,37 +25,41 @@ const connectButtonVariants = cva(
   }
 )
 
-type ConnectButtonProps = VariantProps<typeof connectButtonVariants>
+type ConnectButtonProps = VariantProps<typeof connectButtonVariants> & {
+  /** Icon until `xl`, so the centered nav stays clear. */
+  compact?: boolean
+}
 
 export function ConnectButton({
   variant = "default",
-}: Pick<ConnectButtonProps, "variant">) {
+  compact = false,
+}: Pick<ConnectButtonProps, "variant" | "compact">) {
   const router = useRouter()
-  const { open } = useAppKit()
+  const openWallet = useOpenWallet()
   const { session } = useSession()
 
-  const hasAccount = session.kind === "wallet" || session.kind === "demo"
-  const label = hasAccount ? "Account" : "Connect"
-  const Icon = hasAccount ? User : Wallet
+  const isWallet = session.kind === "wallet"
+  const label = isWallet ? "Account" : "Connect"
+  const Icon = isWallet ? User : Wallet
 
   const handleClick = () => {
-    if (hasAccount) {
-      router.push("/account")
-    } else {
-      open({ view: "Connect", namespace: "eip155" })
-    }
+    if (isWallet) router.push("/account")
+    else openWallet()
   }
 
   return (
     <Button
       aria-label={label}
-      className={connectButtonVariants({ variant })}
+      className={cn(
+        connectButtonVariants({ variant }),
+        compact && "sm:h-11 sm:px-2.5 lg:px-3.5"
+      )}
       variant={variant === "outline" ? "outline" : "default"}
       size="lg"
       icon={<Icon className="size-5" aria-hidden />}
       onClick={handleClick}
     >
-      <span className="hidden sm:inline">{label}</span>
+      <span className={compact ? "hidden xl:inline" : undefined}>{label}</span>
     </Button>
   )
 }

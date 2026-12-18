@@ -18,8 +18,8 @@ export function UnsupportedNetwork({
         Unsupported network
       </h1>
       <p className="text-muted-foreground">
-        This app reads Arbitrum, Base, and Sepolia. Switch network to load
-        balances and send transactions.
+        Arbitrum and Base are mainnet — swaps use real funds. Sepolia is the
+        testnet for free mint and staking. Switch to one of those networks.
       </p>
       <NetworkSwitcher />
     </div>
